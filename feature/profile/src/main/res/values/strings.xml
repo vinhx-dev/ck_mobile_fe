@@ -1,0 +1,27 @@
+<resources>
+    <string name="action_back">Quay lại</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_delete">Xoá</string>
+
+    <!-- Hồ sơ -->
+    <string name="profile_edit_title">Sửa thông tin cá nhân</string>
+    <string name="profile_full_name">Họ tên</string>
+    <string name="profile_phone">Số điện thoại</string>
+    <string name="profile_address">Địa chỉ</string>
+    <string name="profile_saved">Đã cập nhật thông tin</string>
+    <string name="profile_error_name">Họ tên từ 1 đến 100 ký tự</string>
+    <string name="profile_error_phone">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0</string>
+    <string name="profile_logged_out">Đã đăng xuất</string>
+
+    <!-- Lịch sử mua hàng -->
+    <string name="purchase_history_title">Lịch sử mua hàng</string>
+    <string name="purchase_history_clear">Xoá tất cả</string>
+    <string name="purchase_history_delete">Xoá khỏi lịch sử</string>
+    <string name="purchase_history_empty">Chưa có lịch sử mua hàng</string>
+    <string name="purchase_history_detail">Size %1$s · SL %2$d · Đơn #%3$d</string>
+    <string name="purchase_history_delete_confirm">Xoá \"%1$s\" khỏi lịch sử mua hàng?</string>
+    <string name="purchase_history_clear_confirm">Xoá toàn bộ lịch sử mua hàng? Thao tác này không thể hoàn tác.</string>
+    <string name="purchase_history_deleted">Đã xoá khỏi lịch sử</string>
+    <string name="purchase_history_cleared">Đã xoá toàn bộ lịch sử</string>
+</resources>

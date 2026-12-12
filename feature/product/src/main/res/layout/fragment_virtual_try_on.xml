@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/shop_background"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:background="@color/primary"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/tryOnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/try_on_back"
+            android:padding="12dp"
+            app:srcCompat="@drawable/try_on_ic_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingVertical="12dp"
+            android:text="@string/try_on_title"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tryOnScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/TryOnHeading"
+                android:text="@string/try_on_outfit" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/TryOnCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+
+                    <FrameLayout
+                        android:layout_width="104dp"
+                        android:layout_height="132dp"
+                        android:background="@color/primary_light">
+
+                        <ImageView
+                            android:id="@+id/tryOnGarmentPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/try_on_outfit"
+                            android:scaleType="fitCenter"
+                            app:srcCompat="@drawable/ic_placeholder_clothing" />
+
+                        <ProgressBar
+                            android:id="@+id/tryOnGarmentLoading"
+                            style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_gravity="center"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tryOnProductName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tryOnGarmentInfo"
+                            style="@style/TryOnCaption"
+                            android:layout_marginTop="8dp"
+                            android:accessibilityLiveRegion="polite" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReloadGarment"
+                            style="@style/TryOnOutlineButton"
+                            android:layout_width="match_parent"
+                            android:text="@string/try_on_reload_garment"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/TryOnHeading"
+                android:layout_marginTop="24dp"
+                android:text="@string/try_on_choose_photo" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/TryOnCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="260dp"
+                        android:background="@color/primary_light">
+
+                        <LinearLayout
+                            android:id="@+id/tryOnPersonPlaceholder"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:importantForAccessibility="no"
+                                app:srcCompat="@drawable/shop_camera" />
+
+                            <TextView
+                                style="@style/TryOnCaption"
+                                android:layout_marginTop="12dp"
+                                android:gravity="center"
+                                android:text="@string/try_on_photo_placeholder" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/tryOnPersonPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/try_on_preview_description"
+                            android:scaleType="fitCenter"
+                            android:visibility="gone" />
+
+                        <ProgressBar
+                            android:id="@+id/tryOnPhotoLoading"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/tryOnPhotoInfo"
+                        style="@style/TryOnCaption"
+                        android:layout_marginTop="12dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/try_on_photo_hint" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChoosePerson"
+                        style="@style/TryOnOutlineButton"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/try_on_choose_photo" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChangePerson"
+                        style="@style/TryOnOutlineButton"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/try_on_change_photo"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGenerateTryOn"
+                style="@style/TryOnButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="24dp"
+                android:enabled="false"
+                android:text="@string/try_on_generate" />
+
+            <TextView
+                style="@style/TryOnHeading"
+                android:layout_marginTop="24dp"
+                android:text="@string/try_on_result" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/TryOnCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ProgressBar
+                        android:id="@+id/tryOnGenerating"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/tryOnResultImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="360dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="@string/try_on_result"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tryOnResultMessage"
+                        style="@style/TryOnCaption"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/try_on_result_empty" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRetryTryOn"
+                        style="@style/TryOnOutlineButton"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/try_on_retry"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

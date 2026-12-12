@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/tryOnLargePhoto"
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:contentDescription="@string/try_on_your_photo"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/tryOnLargePhotoStatus"
+        style="@style/TryOnCaption"
+        android:layout_marginTop="8dp"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/try_on_loading_photo" />
+</LinearLayout>

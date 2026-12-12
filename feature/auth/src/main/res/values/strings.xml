@@ -1,0 +1,29 @@
+<resources>
+    <string name="logo_desc">Logo ứng dụng</string>
+    <string name="hint_account">Email</string>
+    <string name="hint_username">Họ và tên</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_repassword">Nhập lại mật khẩu</string>
+    <string name="terms_agreement">Tôi đồng ý với Điều khoản và Chính sách</string>
+    <string name="btn_login">ĐĂNG NHẬP</string>
+    <string name="btn_register">ĐĂNG KÝ</string>
+    <string name="link_register">Chưa có tài khoản? <b>Đăng ký ngay</b></string>
+    <string name="link_forgot">Quên mật khẩu?</string>
+    <string name="other_login">Đăng nhập bằng cách khác</string>
+    <string name="reg_title">Tạo tài khoản</string>
+    <string name="already_have_account">Đã có tài khoản? </string>
+    <string name="login_action">Đăng nhập ngay</string>
+    <string name="otp_title">Xác nhận mã OTP</string>
+    <string name="hint_otp">Nhập mã OTP</string>
+    <string name="btn_confirm">XÁC NHẬN</string>
+    <string name="resend_code">Gửi lại mã</string>
+    <string name="change_email">Thay đổi thông tin</string>
+    <string name="msg_forgot_coming_soon">Tính năng quên mật khẩu đang được phát triển</string>
+    <string name="msg_social_coming_soon">Đăng nhập mạng xã hội đang được phát triển</string>
+    <string name="msg_hello">Xin chào %1$s</string>
+    <string name="msg_register_success">Đăng ký thành công</string>
+    <string name="err_empty_fields">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="err_password_match">Mật khẩu xác nhận không khớp</string>
+    <string name="err_terms_not_agreed">Vui lòng đồng ý với Điều khoản và Chính sách</string>
+</resources>

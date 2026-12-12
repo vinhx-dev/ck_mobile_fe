@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quản lý danh mục -->
+    <string name="admin_title_categories">Danh mục</string>
+    <string name="admin_categories_hint">Thêm, đổi tên, đổi ảnh hoặc xoá danh mục sản phẩm</string>
+    <string name="admin_categories_button">Danh mục</string>
+    <string name="admin_categories_empty">Chưa có danh mục nào</string>
+    <string name="admin_category_add">Thêm danh mục</string>
+    <string name="admin_category_edit">Sửa danh mục</string>
+    <string name="admin_category_name">Tên danh mục</string>
+    <string name="admin_category_name_too_long">Tên danh mục tối đa 100 ký tự</string>
+    <string name="admin_category_choose_image">Chọn ảnh</string>
+    <string name="admin_category_remove_image">Xoá ảnh</string>
+    <string name="admin_category_save">Lưu danh mục</string>
+    <string name="admin_category_delete">Xoá danh mục</string>
+    <string name="admin_category_delete_confirm">Xoá danh mục “%1$s”? Sản phẩm đang thuộc danh mục này cần được chuyển sang danh mục khác.</string>
+    <string name="admin_category_saved">Đã lưu danh mục</string>
+    <string name="admin_category_deleted">Đã xoá danh mục</string>
+
+    <!-- Sắp hết hàng -->
+    <string name="admin_low_stock">Sắp hết hàng (còn ≤ %1$d)</string>
+    <string name="admin_low_stock_empty">Không có sản phẩm nào sắp hết hàng</string>
+</resources>

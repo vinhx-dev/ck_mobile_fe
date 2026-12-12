@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình đăng nhập tông cam hiện đại -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_auth_surface"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="32dp">
+
+        <!-- KHỐI 1: HEADER (Guideline 37% chiều cao màn hình) -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.37" />
+
+        <!-- Nền gradient cam cho header -->
+        <View
+            android:id="@+id/viewHeaderBg"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_header_gradient"
+            app:layout_constraintBottom_toTopOf="@+id/guidelineHeader"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Phần đáy header với mũi nhọn chúc xuống -->
+        <ImageView
+            android:id="@+id/imgHeaderTip"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/header_bottom_tip"
+            app:layout_constraintBottom_toBottomOf="@id/viewHeaderBg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- KHỐI 2: LOGO (Căn chính giữa background cam, bo góc 20dp) -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/cardLogo"
+            android:layout_width="@dimen/logo_size"
+            android:layout_height="@dimen/logo_size"
+            android:contentDescription="@string/logo_desc"
+            android:elevation="4dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logo"
+            app:layout_constraintBottom_toBottomOf="@+id/viewHeaderBg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/viewHeaderBg"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.LogoCorner20" />
+
+        <!-- KHỐI 3: FORM (Lề trái/phải 40dp) -->
+
+        <!-- a) Ô nhập TÀI KHOẢN -->
+        <LinearLayout
+            android:id="@+id/layoutAccount"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginStart="@dimen/form_margin_horizontal"
+            android:layout_marginEnd="@dimen/form_margin_horizontal"
+            android:layout_marginTop="40dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/guidelineHeader">
+
+            <!-- Icon hình người -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_user" />
+
+            <!-- EditText tài khoản -->
+            <EditText
+                android:id="@+id/inputAccount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:autofillHints="emailAddress"
+                android:background="@null"
+                android:hint="@string/hint_account"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_gray"
+                android:textSize="@dimen/text_size_input" />
+        </LinearLayout>
+
+        <!-- b) Ô nhập MẬT KHẨU (Cách ô tài khoản 14dp) -->
+        <LinearLayout
+            android:id="@+id/layoutPassword"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginStart="@dimen/form_margin_horizontal"
+            android:layout_marginEnd="@dimen/form_margin_horizontal"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layoutAccount">
+
+            <!-- Icon ổ khóa -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_lock" />
+
+            <!-- EditText mật khẩu -->
+            <EditText
+                android:id="@+id/inputPassword"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:autofillHints="password"
+                android:background="@null"
+                android:hint="@string/hint_password"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/hint_gray"
+                android:textSize="@dimen/text_size_input" />
+        </LinearLayout>
+
+        <!-- c) NÚT ĐĂNG NHẬP (Cách ô mật khẩu 28dp, bo tròn viên thuốc, gradient ngang, elevation 8dp) -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:textAllCaps="false"
+            android:id="@+id/btnLogin"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginStart="@dimen/form_margin_horizontal"
+            android:layout_marginEnd="@dimen/form_margin_horizontal"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_button_login"
+            app:backgroundTint="@null"
+            android:elevation="8dp"
+            android:letterSpacing="0.01"
+            android:text="@string/btn_login"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_button"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layoutPassword" />
+
+        <TextView
+            android:id="@+id/textRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="@string/link_register"
+            android:textColor="@color/auth_cobalt"
+            android:textSize="@dimen/text_size_link"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnLogin" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

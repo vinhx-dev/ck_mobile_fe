@@ -1,0 +1,5 @@
+<!-- Nút chụp: vòng trắng ngoài + chấm trắng đặc bên trong -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40000000">
+    <item><shape android:shape="oval"><solid android:color="#00000000" /><stroke android:width="4dp" android:color="#FF6500" /></shape></item>
+    <item android:top="9dp" android:bottom="9dp" android:left="9dp" android:right="9dp"><shape android:shape="oval"><solid android:color="#FFFFFF" /></shape></item>
+</ripple>

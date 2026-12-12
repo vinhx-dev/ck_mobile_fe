@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao lưu tự động (Android 11 trở xuống).
+     Không sao lưu file lưu phiên đăng nhập (token) của LocalStorage: token không được theo sang máy khác. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="ecom_app_prefs.xml" />
+        <exclude domain="sharedpref" path="auth_v1.xml" />
+</full-backup-content>

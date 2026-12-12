@@ -1,0 +1,317 @@
+NOTE ĐỌC DỰ ÁN: GỌI API, BASE URL VÀ GÓI TIN
+Cập nhật: 18/11/2026
+
+Ghi chú này mô tả code hiện tại trên nhánh Mạnh sau khi tích hợp cấu trúc API của Minh.
+Các đường dẫn bên dưới tính từ thư mục gốc dự án.
+
+
+1. HIỂU LUỒNG CHẠY TRƯỚC
+
+Ứng dụng Android là client. Backend là server riêng mà app gọi qua HTTP/JSON.
+
+Luồng đăng nhập thực tế:
+LoginFragment -> LoginViewModel -> AuthRepository -> AuthService/Retrofit -> backend
+
+Luồng tải sản phẩm đang dùng trên trang chủ:
+HomeViewModel -> CatalogRepository -> ApiClient -> HttpTransport/OkHttp -> backend
+
+Các vai trò:
+- Fragment: giao diện, lấy dữ liệu người dùng nhập và hiển thị kết quả.
+- ViewModel: xử lý yêu cầu của màn hình và giữ trạng thái dữ liệu.
+- Repository hoặc class XxxApi: quyết định gọi endpoint nào, gửi gì, đọc kết quả ra sao.
+- core:api: HTTP client, base URL, token, refresh token và callback dùng chung.
+- core:data: token, phiên đăng nhập và một số dữ liệu/mô hình dùng chung.
+
+
+2. FILE NÀO ĐỊNH NGHĨA BASE URL?
+
+File cấu hình gốc:
+core/api/build.gradle.kts
+
+Dòng 16:
+val baseUrl: String = localProperties.getProperty("api.baseUrl")
+    ?: "http://10.0.2.2:8080/api/"
+
+Ý nghĩa:
+- Nếu local.properties có api.baseUrl: dùng giá trị đó.
+- Nếu chưa có: mặc định dùng http://10.0.2.2:8080/api/.
+- 10.0.2.2 là địa chỉ để Android Emulator truy cập máy tính chạy backend.
+
+Cách đổi backend cho máy của mình:
+Mở local.properties ở thư mục gốc và thêm, ví dụ:
+
+api.baseUrl=https://backend.example.com/api/
+
+backend.example.com chỉ là tên miền minh họa; thay bằng server thật.
+Đường dẫn /api/ phải theo đúng backend. Sau khi đổi cần build lại app.
+Giữ các dòng sdk.dir và cấu hình khác đang có trong local.properties.
+File local.properties là cấu hình riêng của máy, đã được Git bỏ qua.
+
+Nếu dùng điện thoại thật qua USB và backend chạy trên máy tính:
+api.baseUrl=http://localhost:8080/api/
+Sau đó chạy: adb reverse tcp:8080 tcp:8080
+
+Luồng lấy giá trị cấu hình:
+local.properties
+  -> core/api/build.gradle.kts
+  -> com.example.ecom.core.api.BuildConfig.BASE_URL
+  -> ApiConfig.BASE_URL
+  -> Retrofit hoặc HttpTransport
+
+File đọc BASE_URL trong Java:
+core/api/src/main/java/com/example/ecom/core/api/ApiConfig.java
+
+BuildConfig là file Gradle tự sinh; không sửa trực tiếp.
+
+
+3. CHỖ NÀO ĐỂ GỌI API?
+
+A. Hàm gọi dùng chung cho các chức năng
+
+core/api/src/main/java/com/example/ecom/core/api/ApiClient.java
+
+Các hàm chính:
+- get(...), getRemote(...): lấy dữ liệu.
+- post(...), postRemote(...): gửi dữ liệu hoặc tạo mới.
+- put(...): cập nhật.
+- delete(...): xóa.
+- upload(...): gửi file/ảnh dạng multipart/form-data.
+
+Lớp thực sự gửi request HTTP:
+core/api/src/main/java/com/example/ecom/core/api/HttpTransport.java
+
+Lớp này ghép base URL với endpoint, thêm query, body và gửi bằng OkHttp.
+
+Ví dụ:
+Base URL: https://backend.example.com/api/
+Endpoint: /products
+URL cuối: https://backend.example.com/api/products
+
+Ví dụ class API theo feature:
+feature/home/src/main/java/com/example/ecom/feature/home/data/ProductApi.java
+
+Dòng gọi:
+api.get("/products", query, data -> Product.listFromJson((JSONArray) data), callback);
+
+Trang chủ hiện dùng CatalogRepository thay vì class ProductApi ví dụ ở trên:
+core/ui/src/main/java/com/example/ecom/core/ui/shop/CatalogRepository.java
+
+Hai lời gọi chính ở đây:
+- list(...): GET /products, có thể gửi query keyword.
+- detail(...): GET /products/{id} cho sản phẩm từ server.
+
+API đơn hàng:
+feature/order/src/main/java/com/example/ecom/feature/order/data/OrderApi.java
+
+B. API đăng nhập, đăng ký, OTP
+
+Nơi khai báo method và đường dẫn:
+core/api/src/main/java/com/example/ecom/core/api/auth/AuthService.java
+
+Các endpoint:
+POST auth/register    : đăng ký
+POST auth/login       : đăng nhập
+POST auth/verify-otp  : xác thực OTP
+POST auth/resend-otp  : gửi lại OTP
+POST auth/refresh     : làm mới token
+POST auth/logout      : đăng xuất
+GET  auth/me          : lấy thông tin người đang đăng nhập
+
+Ví dụ khai báo Retrofit:
+@POST("auth/login")
+Call<ApiResponse<AuthResponse>> login(@Body Map<String, String> body);
+
+Nơi tạo dữ liệu gửi và xử lý kết quả:
+core/api/src/main/java/com/example/ecom/core/api/auth/AuthRepository.java
+
+Nơi cấu hình Retrofit, OkHttp và xác thực:
+core/api/src/main/java/com/example/ecom/core/api/auth/AuthNetwork.java
+
+Quy ước đường dẫn trong code hiện tại:
+- AuthService dùng "auth/login" vì Retrofit ghép với base URL có dấu / cuối.
+- ApiClient dùng "/products" vì HttpTransport nối đường dẫn sau base URL.
+- Không lặp lại /api nếu base URL đã chứa phần này.
+
+
+4. GÓI TIN ĐỊNH NGHĨA THẾ NÀO?
+
+Một request HTTP gồm:
+- Method: GET, POST, PUT, DELETE...
+- URL: base URL + endpoint + query nếu có.
+- Header: thông tin định dạng dữ liệu, token...
+- Body: dữ liệu gửi lên, thường là JSON đối với các API hiện tại.
+
+Ví dụ request đăng nhập:
+
+POST http://10.0.2.2:8080/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "khach@example.com",
+  "password": "<mật khẩu>"
+}
+
+Ở AuthRepository.login(), body được tạo bằng:
+body("email", email, "password", password)
+
+Hiện request xác thực dùng Map<String, String>, chưa có class LoginRequest riêng.
+Tên trường email/password phải khớp với contract backend.
+
+Ví dụ request đăng ký:
+
+{
+  "email": "khach@example.com",
+  "password": "<mật khẩu>",
+  "fullName": "Khách hàng",
+  "phone": "0900000000"
+}
+
+Ví dụ request xác thực OTP:
+
+{
+  "email": "khach@example.com",
+  "otp": "<mã OTP nhận được>"
+}
+
+
+5. GÓI TIN TRẢ VỀ ĐƯỢC ĐỊNH NGHĨA Ở ĐÂU?
+
+Khung JSON chung:
+
+{
+  "success": true,
+  "message": "OK",
+  "data": ...
+}
+
+- success: boolean, kết quả xử lý nghiệp vụ.
+- message: thông báo từ server.
+- data: dữ liệu tùy endpoint; có thể là object, mảng hoặc null.
+- HTTP status nằm ở phản hồi HTTP, ví dụ 200, 201, 400, 401, 403.
+
+Class định nghĩa khung phản hồi xác thực:
+core/api/src/main/java/com/example/ecom/core/api/auth/ApiResponse.java
+
+public class ApiResponse<T> {
+    public boolean success;
+    public String message;
+    public T data;
+}
+
+T là kiểu dữ liệu của data.
+Ví dụ ApiResponse<AuthResponse> nghĩa là data có cấu trúc AuthResponse.
+
+Ví dụ phản hồi đăng nhập minh họa:
+
+{
+  "success": true,
+  "message": "Đăng nhập thành công",
+  "data": {
+    "accessToken": "<access token>",
+    "refreshToken": "<refresh token>",
+    "tokenType": "Bearer",
+    "accessTokenExpiresIn": 900,
+    "refreshTokenExpiresIn": 604800,
+    "user": {
+      "id": 1,
+      "email": "khach@example.com",
+      "fullName": "Khách hàng",
+      "phone": "0900000000"
+    }
+  }
+}
+
+Các thời hạn trong ví dụ chỉ để minh họa, không phải cấu hình server đã xác nhận.
+
+Class định nghĩa data của đăng nhập:
+core/api/src/main/java/com/example/ecom/core/api/auth/AuthResponse.java
+
+Các trường:
+- String: accessToken, refreshToken, tokenType.
+- long: accessTokenExpiresIn, refreshTokenExpiresIn.
+- User: user.
+
+Class định nghĩa user:
+core/data/src/main/java/com/example/ecom/core/data/User.java
+
+Ví dụ các trường: id, email, fullName, phone, role, status, createdAt.
+Backend cần thống nhất kiểu dữ liệu, tên trường và ý nghĩa từng trường với app.
+
+Với sản phẩm đang hiển thị trên trang chủ:
+- CatalogRepository.parse() đọc JSON thành ShopProduct.
+- CatalogRepository.list() đang mong data là mảng JSON.
+- Các feature khác có model và fromJson() riêng trong thư mục data/.
+
+Ví dụ phản hồi danh sách sản phẩm:
+
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": 1,
+      "name": "Áo thun",
+      "price": 150000,
+      "stock": 20,
+      "categoryName": "Áo",
+      "description": "Mô tả sản phẩm",
+      "imageUrl": "https://backend.example.com/images/ao-thun.jpg"
+    }
+  ]
+}
+
+
+6. TOKEN ĐƯỢC GẮN NHƯ THẾ NÀO?
+
+Request cần đăng nhập được client chung tự thêm header:
+Authorization: Bearer <access token>
+
+File xử lý:
+core/api/src/main/java/com/example/ecom/core/api/auth/AuthInterceptor.java
+
+Lưu token:
+core/data/src/main/java/com/example/ecom/core/data/TokenManager.java
+
+Xử lý refresh token:
+core/api/src/main/java/com/example/ecom/core/api/auth/TokenAuthenticator.java
+
+Feature mới nên dùng client chung để dùng cùng phiên đăng nhập.
+
+
+7. TRẠNG THÁI PHẦN ADMIN VÀ DỮ LIỆU MẪU
+
+Admin hiện đọc/ghi dữ liệu cục bộ qua:
+feature/admin/src/main/java/com/example/ecom/feature/admin/data/AdminLocalStore.java
+
+Luồng admin:
+AdminFragment -> AdminViewModel -> AdminLocalStore -> SharedPreferences
+
+Admin chưa nối backend quản trị. Repository hiện chưa cung cấp contract endpoint
+quản trị, nên chưa định nghĩa các URL /admin/... hoặc gói tin admin gửi server.
+
+Khi có contract backend, có thể thêm AdminApi.java vào thư mục data/ của admin,
+dùng ApiClient/ApiCallback chung và chuyển AdminViewModel sang nhận kết quả API.
+
+Phần xác thực của Minh luôn cần server thật. ApiClient cho các API khác hiện có
+fallback sang MockTransport khi lỗi kết nối; trang chủ cũng có dữ liệu mẫu.
+Vì vậy, thấy sản phẩm hiển thị chưa đủ để kết luận backend đang hoạt động.
+
+Bản debug hiện có hai biểu tượng mở trong cùng một APK:
+- App chính: giao diện khách, đăng nhập email/mật khẩu và OTP theo backend.
+- Ecom Admin (mẫu): giao diện admin dùng dữ liệu cục bộ.
+
+
+8. THỨ TỰ FILE NÊN ĐỌC
+
+1) core/api/build.gradle.kts
+2) core/api/.../ApiConfig.java
+3) core/api/.../auth/AuthService.java
+4) core/api/.../auth/AuthRepository.java
+5) core/api/.../auth/ApiResponse.java và AuthResponse.java
+6) core/api/.../ApiClient.java và HttpTransport.java
+7) core/ui/.../shop/CatalogRepository.java
+8) feature/home/.../HomeViewModel.javaỞ danh sách đọc nhanh này, dấu ... rút gọn phần src/main/java/com/example/ecom
+                                      và package tương ứng; đường dẫn đầy đủ đã được ghi ở các mục phía trên.
+
+                                      Tài liệu bổ sung trong dự án: docs/API_INTEGRATION.md

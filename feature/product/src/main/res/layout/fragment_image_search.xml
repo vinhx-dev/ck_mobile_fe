@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tìm kiếm bằng ảnh: khung camera ở giữa, hàng nút dưới: [tải ảnh] (chụp) [xoay camera] -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:scaleType="fillCenter" />
+
+        <!-- Ảnh vừa chụp / vừa chọn (đè lên camera trong lúc tìm) -->
+        <ImageView
+            android:id="@+id/imagePicked"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000000"
+            android:contentDescription="Ảnh dùng để tìm kiếm"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutSearching"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:indeterminateTint="@color/primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Đang tìm sản phẩm giống…"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textCameraMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Chụp hoặc chọn ảnh sản phẩm để tìm món tương tự"
+        android:textColor="#B3FFFFFF"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnUpload"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_image_search_round"
+            android:contentDescription="Tải ảnh lên"
+            android:src="@drawable/ic_image_upload"
+            app:tint="@color/primary" />
+
+        <ImageButton
+            android:id="@+id/btnCapture"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginHorizontal="48dp"
+            android:background="@drawable/bg_image_search_shutter"
+            android:contentDescription="Chụp ảnh" />
+
+        <ImageButton
+            android:id="@+id/btnFlip"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_image_search_round"
+            android:contentDescription="Xoay camera"
+            android:src="@drawable/ic_camera_flip"
+            app:tint="@color/primary" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<!-- Nút tròn phụ (tải ảnh / xoay camera): nền trắng mờ trên nền đen -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
+    <item><shape android:shape="oval"><solid android:color="#33FFFFFF" /></shape></item>
+</ripple>

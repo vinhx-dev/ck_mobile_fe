@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Admin.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
+        <ImageView android:id="@+id/itemImage" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/admin_image_background" android:clipToOutline="true" android:padding="6dp" android:scaleType="centerInside" android:contentDescription="@null"/>
+        <TextView android:id="@+id/itemName" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:includeFontPadding="false" android:textAppearance="@style/Admin.Heading" android:textSize="15sp" android:maxLines="2" android:ellipsize="end"/>
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/admin_ic_chevron" app:tint="@color/admin_nav_inactive" android:contentDescription="@null" android:layout_marginStart="6dp"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

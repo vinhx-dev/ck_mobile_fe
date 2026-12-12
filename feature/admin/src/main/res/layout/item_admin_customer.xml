@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Admin.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/itemInitials" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:textColor="@color/admin_primary" android:textSize="16sp" android:fontFamily="sans-serif-medium"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+                <TextView android:id="@+id/itemName" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Heading" android:textSize="15sp" android:maxLines="1" android:ellipsize="end"/>
+                <Space android:layout_width="1dp" android:layout_height="5dp"/>
+                <TextView android:id="@+id/itemOrderCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body" android:textSize="11sp"/>
+            </LinearLayout>
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/admin_ic_chevron" app:tint="@color/admin_nav_inactive" android:contentDescription="@null"/>
+        </LinearLayout>
+        <Space android:layout_width="1dp" android:layout_height="15dp"/>
+        <TextView android:id="@+id/itemEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body" android:maxLines="1" android:ellipsize="end"/>
+        <Space android:layout_width="1dp" android:layout_height="5dp"/>
+        <TextView android:id="@+id/itemPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body" android:textSize="12sp"/>
+        <Space android:layout_width="1dp" android:layout_height="12dp"/>
+        <TextView android:id="@+id/itemUserStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif-medium"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

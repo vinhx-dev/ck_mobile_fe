@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_error_category_unavailable">Danh mục này chưa sẵn sàng. Vui lòng tải lại trang.</string>
+    <string name="admin_error_no_categories">Chưa có danh mục. Hãy thêm danh mục ở trang Sản phẩm → Danh mục.</string>
+</resources>

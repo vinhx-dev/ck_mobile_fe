@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_ai_manual_title">Thông tin cho gợi ý sản phẩm</string>
+    <string name="admin_ai_manual_hint">Admin tự nhập. Có thể để trống.</string>
+    <string name="admin_ai_gender">Giới tính (vd. Nam, Nữ, Unisex)</string>
+    <string name="admin_ai_style">Phong cách (vd. Streetwear, Công sở)</string>
+    <string name="admin_ai_material">Chất liệu (vd. Cotton, Jean)</string>
+    <string name="admin_ai_tags">Tag (ngăn cách bằng dấu phẩy)</string>
+    <string name="admin_ai_auto_title">AI tự nhận diện từ ảnh</string>
+    <string name="admin_ai_auto_pending">Chưa có. Sau khi lưu sản phẩm có ảnh, dịch vụ AI chạy nền sẽ tự điền loại, kiểu và màu chính.</string>
+    <string name="admin_ai_auto_error">AI không xử lý được ảnh: %1$s</string>
+    <string name="admin_ai_auto_value">Loại: %1$s\nKiểu: %2$s\nMàu chính: %3$s</string>
+</resources>

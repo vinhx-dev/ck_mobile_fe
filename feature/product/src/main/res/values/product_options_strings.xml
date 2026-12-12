@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="product_decrease_quantity">Giảm số lượng</string>
+    <string name="product_increase_quantity">Tăng số lượng</string>
+</resources>

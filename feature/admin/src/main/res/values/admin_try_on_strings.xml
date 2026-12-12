@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_try_on_image">Ảnh dùng để thử đồ</string>
+    <string name="admin_choose_try_on_image">Chọn ảnh PNG/JPG</string>
+    <string name="admin_change_try_on_image">Đổi ảnh</string>
+    <string name="admin_remove_try_on_image">Xóa ảnh</string>
+    <string name="admin_try_on_image_exists">Đã có ảnh thử đồ</string>
+    <string name="admin_try_on_image_selected">Đã chọn ảnh thử đồ</string>
+    <string name="admin_try_on_image_empty">Chưa có ảnh thử đồ</string>
+    <string name="admin_try_on_image_removed">Ảnh thử đồ sẽ được xóa khi lưu</string>
+    <string name="admin_try_on_image_encoding">Đang đọc ảnh…</string>
+    <string name="admin_try_on_image_hint">PNG/JPG nền trắng hoặc PNG nền trong suốt, tối đa 2 MB, 4096 mỗi chiều và 16 triệu điểm ảnh.</string>
+</resources>

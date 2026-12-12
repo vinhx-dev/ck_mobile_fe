@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chi tiết đơn hàng: 3 khối trắng (trạng thái, sản phẩm, thanh toán) + nút huỷ phía dưới. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F7F9">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="12dp">
+
+        <!-- Trạng thái + ngày + địa chỉ -->
+        <LinearLayout style="@style/OrderDetail.Section">
+            <TextView
+                android:id="@+id/textStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/primary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/textDate"
+                style="@style/OrderDetail.Meta"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/textAddress"
+                style="@style/OrderDetail.Meta"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Sản phẩm -->
+        <LinearLayout style="@style/OrderDetail.Section">
+            <TextView
+                style="@style/OrderDetail.SectionTitle"
+                android:text="@string/order_items" />
+
+            <LinearLayout
+                android:id="@+id/layoutItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Tổng tiền -->
+        <LinearLayout style="@style/OrderDetail.Section">
+            <TextView
+                android:id="@+id/textTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="#202124"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/btn_cancel_order"
+            android:textAllCaps="false"
+            android:textColor="#C62828"
+            android:visibility="gone"
+            app:cornerRadius="12dp"
+            app:strokeColor="#E5E7EB"
+            />
+    </LinearLayout>
+</ScrollView>
