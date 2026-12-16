@@ -15,7 +15,7 @@
         <View
             android:id="@+id/viewHeaderReg"
             android:layout_width="0dp"
-            android:layout_height="200dp"
+            android:layout_height="148dp"
             android:background="@drawable/bg_header_gradient"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -30,7 +30,7 @@
             android:elevation="4dp"
             android:scaleType="centerCrop"
             android:src="@drawable/logo"
-            app:layout_constraintBottom_toBottomOf="@+id/viewHeaderReg"
+            app:layout_constraintBottom_toBottomOf="@+id/imgHeaderTipReg"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/viewHeaderReg"
@@ -44,7 +44,7 @@
             android:contentDescription="@null"
             android:scaleType="fitXY"
             android:src="@drawable/header_bottom_tip"
-            app:layout_constraintBottom_toBottomOf="@+id/viewHeaderReg"
+            app:layout_constraintTop_toBottomOf="@+id/viewHeaderReg"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -59,7 +59,7 @@
             android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewHeaderReg">
+            app:layout_constraintTop_toBottomOf="@+id/imgHeaderTipReg">
 
             <!-- Tiêu đề Tạo tài khoản -->
             <TextView
@@ -286,7 +286,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewHeaderReg">
+            app:layout_constraintTop_toBottomOf="@+id/imgHeaderTipReg">
 
             <!-- Tiêu đề Xác nhận email -->
             <TextView

@@ -9,10 +9,9 @@ public final class AdminOrder {
     private BigDecimal total;
     public final List<AdminOrderLine> items = new ArrayList<>();
     public BigDecimal total() { return total; }
-    public boolean canCancel() { return "PENDING".equals(status) || "SHIPPING".equals(status); }
+    public boolean canCancel() { return "PENDING".equals(status); }
     public String nextStatus() {
         if ("PENDING".equals(status)) return "SHIPPING";
-        if ("SHIPPING".equals(status)) return "DELIVERED";
         return null;
     }
     public static AdminOrder fromJson(JSONObject j) throws JSONException {

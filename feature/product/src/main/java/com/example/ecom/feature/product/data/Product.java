@@ -5,7 +5,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Thông tin đầy đủ của 1 sản phẩm (trang chi tiết). */
+/** Thông tin đầy đủ của 1 sản phẩm (trang chi tiết). Thiếu dữ liệu thì để trống, không điền giá trị mẫu. */
 public class Product {
     public final int id;
     public final String name;
@@ -27,10 +27,10 @@ public class Product {
         this.price = price;
         this.stock = stock;
         this.imageUrl = imageUrl;
-        this.material = material != null ? material : "Cotton cao cấp thoáng mát, co giãn 4 chiều";
-        this.color = color != null ? color : "Đa dạng (Trắng, Đen, Xám, Be)";
-        this.style = style != null ? style : "Form dáng thời trang Hàn Quốc, trẻ trung lịch lãm";
-        this.sizeGuide = sizeGuide != null ? sizeGuide : "S (45-55kg) | M (55-65kg) | L (65-75kg) | XL (75-85kg)";
+        this.material = material != null ? material : "";
+        this.color = color != null ? color : "";
+        this.style = style != null ? style : "";
+        this.sizeGuide = sizeGuide != null ? sizeGuide : "";
         this.tags = tags != null ? tags : new ArrayList<>();
     }
 
@@ -42,12 +42,7 @@ public class Product {
                 tagList.add(tArr.optString(i));
             }
         }
-        if (tagList.isEmpty()) {
-            tagList.add("#Fashion");
-            tagList.add("#ShobiStyle");
-            tagList.add("#NewArrival");
-            tagList.add("#Trending");
-        }
+        // Không tự bịa tag: server không gửi thì để trống.
         return new Product(
                 j.optInt("id"),
                 j.optString("name"),
@@ -55,10 +50,10 @@ public class Product {
                 j.optLong("price"),
                 j.optInt("quantity", j.optInt("stock")),
                 j.optString("image", j.optString("imageUrl")),
-                j.optString("material", j.optString("chatLieu", "Cotton cao cấp thoáng mát")),
-                j.optString("color", j.optString("mauSac", "Đa dạng")),
-                j.optString("style", j.optString("kieuDang", "Thời trang hiện đại")),
-                j.optString("sizeGuide", j.optString("huongDanChonSize", "S | M | L | XL")),
+                j.optString("material", j.optString("chatLieu", "")),
+                j.optString("color", j.optString("mauSac", "")),
+                j.optString("style", j.optString("kieuDang", "")),
+                j.optString("sizeGuide", j.optString("huongDanChonSize", "")),
                 tagList
         );
     }

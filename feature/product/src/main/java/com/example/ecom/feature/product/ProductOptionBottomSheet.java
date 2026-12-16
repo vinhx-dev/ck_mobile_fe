@@ -47,8 +47,15 @@ public class ProductOptionBottomSheet extends BottomSheetDialogFragment {
     }
     @NonNull @Override public View onCreateView(@NonNull LayoutInflater inflater,@Nullable ViewGroup parent,@Nullable Bundle state) {
         android.content.Context c=requireContext();
-        ShopProduct p=ShopCatalog.get(requireArguments().getInt("productId"));
-        if(p==null&&getParentFragment()!=null)p=new ViewModelProvider(requireParentFragment()).get(ProductDetailViewModel.class).product.getValue();
+        // Ưu tiên sản phẩm màn chi tiết đã tải từ /products/details (có tồn kho mới nhất);
+        // cache danh sách có thể chứa tồn kho cũ/0 nên chỉ dùng làm dự phòng.
+        int productId=requireArguments().getInt("productId");
+        ShopProduct p=null;
+        if(getParentFragment()!=null) {
+            ShopProduct loaded=new ViewModelProvider(requireParentFragment()).get(ProductDetailViewModel.class).product.getValue();
+            if(loaded!=null&&loaded.id==productId)p=loaded;
+        }
+        if(p==null)p=ShopCatalog.get(productId);
         final ShopProduct product=p;
         boolean buy=requireArguments().getBoolean("buy");
         ScrollView scroll=new ScrollView(c);

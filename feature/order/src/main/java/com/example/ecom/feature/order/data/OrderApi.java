@@ -33,4 +33,10 @@ public class OrderApi {
         api.post("/orders/" + id + "/cancel", null,
                 data -> Order.fromJson((JSONObject) data), cb);
     }
+
+    /** POST /orders/{id}/received: xác nhận đã nhận hàng */
+    public void confirmReceived(int id, ApiCallback<Order> cb) {
+        api.post("/orders/" + id + "/received", null,
+                data -> Order.fromJson((JSONObject) data), cb);
+    }
 }

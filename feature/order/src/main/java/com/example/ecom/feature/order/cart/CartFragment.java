@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.ecom.core.data.LocalCart;
+import com.example.ecom.core.data.ShopCatalog;
 import com.example.ecom.core.data.ShopProduct;
 import com.example.ecom.core.data.UserActivityTracker;
 import com.example.ecom.core.api.ApiCallback;
@@ -139,7 +140,14 @@ public class CartFragment extends BaseFragment implements CartAdapter.Listener {
                 }
             }
 
-            ShopProduct product = new ShopProduct(productId, name, price, 0, "", "", img);
+            // Giỏ hàng server không trả tồn kho: lấy từ sản phẩm đã cache (nếu có) thay vì gán 0.
+            ShopProduct cached = ShopCatalog.get(productId);
+            int stock = row.has("stock") ? row.optInt("stock")
+                    : (cached != null ? cached.stock : Integer.MAX_VALUE);
+            ShopProduct product = new ShopProduct(productId, name, price, stock,
+                    cached != null ? cached.category : "", cached != null ? cached.description : "", img,
+                    cached != null ? cached.sizes : new ArrayList<>(), "", "", "", "",
+                    cached != null ? cached.tags : new ArrayList<>());
             items.add(new LocalCart.CartItem(productId, row.isNull("size") ? "" : row.getString("size"),
                     Long.toString(row.getLong("id")), product, row.getInt("quantity")));
         }

@@ -27,15 +27,15 @@ public final class ProductImages {
         }
         Object request = new Object();
         view.setTag(request); // view trong RecyclerView có thể đã được dùng cho dòng khác khi API trả về
-        view.setImageResource(placeholder);
+        view.setImageDrawable(new com.example.ecom.core.ui.image.SkeletonDrawable());
         new CatalogRepository(view.getContext()).detail(productId, new ApiCallback<ShopProduct>() {
             @Override public void onSuccess(ShopProduct p) {
-                if (view.getTag() == request && p.imageUrl != null && !p.imageUrl.isEmpty())
-                    InlineImageLoader.load(view, p.imageUrl, placeholder);
+                if (view.getTag() != request) return;
+                InlineImageLoader.load(view, p.imageUrl, placeholder);
             }
 
             @Override public void onError(String message, int status) {
-                // giữ ảnh mặc định
+                if (view.getTag() == request) view.setImageResource(placeholder);
             }
         });
     }

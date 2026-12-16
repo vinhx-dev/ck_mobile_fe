@@ -30,12 +30,13 @@ public final class ProductRecommendationEngine {
     // Trọng số từng trường for_ai
     private static final Map<String, Double> FIELD_WEIGHTS = new LinkedHashMap<>();
     static {
-        FIELD_WEIGHTS.put("category", 10.0);
+        // Giới tính quan trọng nhất (nam ít khi muốn thấy đồ nữ và ngược lại), danh mục giảm xuống
+        FIELD_WEIGHTS.put("gender", 10.0);
+        FIELD_WEIGHTS.put("category", 5.0);
         FIELD_WEIGHTS.put("style", 5.0);
         FIELD_WEIGHTS.put("tags", 4.0);
         FIELD_WEIGHTS.put("color", 3.0);
         FIELD_WEIGHTS.put("material", 3.0);
-        FIELD_WEIGHTS.put("gender", 3.0);
     }
     private static final double KEYWORD_WEIGHT = 8.0;
     private static final double EMBEDDING_WEIGHT = 6.0;
@@ -109,7 +110,10 @@ public final class ProductRecommendationEngine {
                 double best = 0;
                 for (String v : mine) {
                     double s = 0;
-                    for (Map.Entry<String, Double> pv : values.entrySet()) s += pv.getValue() * similarity(v, pv.getKey());
+                    for (Map.Entry<String, Double> pv : values.entrySet()) {
+                        double sim = "gender".equals(fw.getKey()) ? genderSimilarity(v, pv.getKey()) : similarity(v, pv.getKey());
+                        s += pv.getValue() * sim;
+                    }
                     best = Math.max(best, s);
                 }
                 total += fw.getValue() * best;
@@ -129,6 +133,13 @@ public final class ProductRecommendationEngine {
 
         result.sort((a, b) -> Double.compare(finalScores.getOrDefault(b.id, 0.0), finalScores.getOrDefault(a.id, 0.0)));
         return result;
+    }
+
+    /** Giới tính: trùng = 1; Unisex với Nam/Nữ (hoặc ngược lại) = 0.5 vì ai mặc cũng hợp; Nam với Nữ = 0. */
+    static double genderSimilarity(String a, String b) {
+        if (a.isEmpty() || b.isEmpty()) return 0;
+        if (a.equals(b)) return 1;
+        return "unisex".equals(a) || "unisex".equals(b) ? 0.5 : 0;
     }
 
     /** Trùng hẳn = 1, gần giống = số từ chung / tổng số từ. */

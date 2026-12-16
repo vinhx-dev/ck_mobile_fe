@@ -25,14 +25,16 @@ public class ProductDetailFragment extends BaseFragment {
         scroll.setFillViewport(true);
         LinearLayout content=ShopViews.column(c);
         int pad=ShopViews.dp(c,16);
-        content.setPadding(pad,pad,pad,pad);
+        // Chừa đáy để nút Thử đồ nổi không che nội dung cuối
+        content.setPadding(pad,pad,pad,ShopViews.dp(c,88));
+        content.setClipToPadding(false); // để ảnh tràn ra hết chiều ngang
         scroll.addView(content);
         host.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout actions=ShopViews.row(c);
         actions.setPadding(pad,ShopViews.dp(c,6),pad,ShopViews.dp(c,6));
         actions.setBackgroundColor(0xFFFFFFFF);
         // Hàng nút dưới cùng: [Giỏ hàng: viền cam] [Mua ngay: nền cam đặc]
-        // Nút Thử đồ (khai báo trong fragment_product_detail.xml) được đặt cạnh tên sản phẩm khi render.
+        // Nút Thử đồ (khai báo trong fragment_product_detail.xml) là nút tròn nổi phía trên hàng nút này.
         android.view.View tryOn=view.findViewById(R.id.btnVirtualTryOn);
         MaterialButton cart=iconButton(c,com.example.ecom.core.ui.R.drawable.shop_cart,"Thêm vào giỏ hàng",ShopViews.ORANGE);
         actions.addView(cart,new LinearLayout.LayoutParams(ShopViews.dp(c,64),-2));
@@ -57,7 +59,12 @@ public class ProductDetailFragment extends BaseFragment {
         vm.product.observe(getViewLifecycleOwner(),p-> {
             content.removeAllViews();
             tryOn.setEnabled(!preparingTryOn);
-            content.addView(ShopViews.image(c,p,400));
+            // Ảnh full chiều ngang, sát mép trên: margin âm bù padding của content
+            android.widget.ImageView photo=ShopViews.image(c,p,400);
+            LinearLayout.LayoutParams photoLp=new LinearLayout.LayoutParams(-1,ShopViews.dp(c,400));
+            photoLp.setMargins(-pad,-pad,-pad,0);
+            content.addView(photo,photoLp);
+            fitPhoto(photo,p);
             // Hàng giá: [giá] ............ [Đã bán N] (chữ nhỏ, căn phải)
             LinearLayout priceRow=ShopViews.row(c);
             priceRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -81,10 +88,7 @@ public class ProductDetailFragment extends BaseFragment {
                 titleText.addView(stock);
             }
             titleRow.addView(titleText,new LinearLayout.LayoutParams(0,-2,1));
-            if(tryOn.getParent()!=null)((android.view.ViewGroup)tryOn.getParent()).removeView(tryOn);
-            LinearLayout.LayoutParams tryOnLp=new LinearLayout.LayoutParams(-2,-2);
-            tryOnLp.setMarginStart(ShopViews.dp(c,12));
-            titleRow.addView(tryOn,tryOnLp);
+            // Nút Thử đồ: nút tròn nổi ở góc dưới, ngay trên nút Mua ngay
             tryOn.setVisibility(View.VISIBLE);
             content.addView(titleRow);
             if (p.description != null && !p.description.trim().isEmpty()) {
@@ -182,12 +186,45 @@ public class ProductDetailFragment extends BaseFragment {
         content.addView(table);
     }
 
+    /**
+     * Ảnh chi tiết không bị cắt: co cả ảnh vào khung (FIT_CENTER), nền trắng.
+     * Khung cao tối đa 400dp; ảnh ngang thì khung thấp lại đúng tỉ lệ ảnh nên mép trên/dưới luôn khít khung,
+     * ảnh dọc/vuông thì khít trên-dưới, 2 bên để trắng. Ảnh nhỏ được phóng to cho vừa khung.
+     */
+    private void fitPhoto(android.widget.ImageView photo,ShopProduct p) {
+        if(p.imageUrl==null||p.imageUrl.isEmpty()) return; // không có ảnh: giữ icon danh mục
+        photo.setBackgroundColor(0xFFFFFFFF);
+        com.example.ecom.core.ui.image.InlineImageLoader.fetch(p.imageUrl,bitmap->{
+            if(bitmap==null||!isUiActive()||photo.getParent()==null) return;
+            photo.setTag(null); // bỏ lượt tải cũ của ShopViews.image
+            photo.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            photo.setPadding(0,0,0,0);
+            photo.setImageBitmap(bitmap);
+            photo.post(()->{
+                int w=photo.getWidth();
+                if(w<=0||bitmap.getWidth()<=0) return;
+                int max=ShopViews.dp(photo.getContext(),400);
+                int h=Math.min(max,Math.round((float)w*bitmap.getHeight()/bitmap.getWidth()));
+                android.view.ViewGroup.LayoutParams lp=photo.getLayoutParams();
+                if(lp.height!=h) { lp.height=h; photo.setLayoutParams(lp); }
+            });
+        });
+    }
+
     private static final int SIMILAR_LIMIT=4;
 
     /** Sản phẩm tương tự = cùng danh mục: chỉ 1 trang /products/search?categoryIds=..&size=5 (dư 1 để loại chính nó), tối đa 4, lưới 2 cột. */
     private void loadSimilar(ShopProduct p,LinearLayout target) {
         android.content.Context c=requireContext();
         if(p.categoryId<=0) { target.addView(ShopViews.text(c,"Chưa có sản phẩm tương tự",14,false)); return; }
+        // Skeleton 2 card trong lúc chờ API
+        LinearLayout skeletonRow=ShopViews.row(c);
+        for(int k=0;k<2;k++) {
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+            lp.setMargins(ShopViews.dp(c,6),ShopViews.dp(c,6),ShopViews.dp(c,6),ShopViews.dp(c,6));
+            skeletonRow.addView(ShopViews.skeletonCard(c),lp);
+        }
+        target.addView(skeletonRow);
         new com.example.ecom.core.ui.shop.CatalogRepository(c).searchPage("",p.categoryId,null,SIMILAR_LIMIT+1,new com.example.ecom.core.api.ApiCallback<com.example.ecom.core.ui.shop.CatalogRepository.SearchPage>() {
             @Override public void onSuccess(com.example.ecom.core.ui.shop.CatalogRepository.SearchPage page) {
                 java.util.List<ShopProduct> list=page.items;
@@ -200,15 +237,19 @@ public class ProductDetailFragment extends BaseFragment {
                     LinearLayout row=ShopViews.row(c);
                     for(int j=i;j<i+2;j++) {
                         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
-                        lp.setMargins(ShopViews.dp(c,4),0,ShopViews.dp(c,4),0);
+                        // Cách nhau đều 12dp (ngang + dọc) và chừa chỗ cho bóng card
+                        lp.setMargins(ShopViews.dp(c,6),ShopViews.dp(c,6),ShopViews.dp(c,6),ShopViews.dp(c,6));
                         if(j<others.size()) row.addView(ShopViews.card(c,others.get(j),item->AppRouter.toProductDetail(ProductDetailFragment.this,item.id)),lp);
                         else row.addView(new android.view.View(c),lp); // giữ 2 cột khi lẻ
                     }
+                    row.setGravity(android.view.Gravity.TOP);
                     target.addView(row);
                 }
             }
             @Override public void onError(String message,int status) {
-                if(isUiActive()&&target.getParent()!=null) target.addView(ShopViews.text(c,"Không tải được sản phẩm tương tự",14,false));
+                if(!isUiActive()||target.getParent()==null) return;
+                target.removeAllViews();
+                target.addView(ShopViews.text(c,"Không tải được sản phẩm tương tự",14,false));
             }
         });
     }

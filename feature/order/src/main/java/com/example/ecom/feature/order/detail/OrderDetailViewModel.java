@@ -40,4 +40,10 @@ public class OrderDetailViewModel extends BaseViewModel {
         if (loadedId == null) return;
         orderApi.cancelOrder(loadedId, updateOnSuccess(order, callback));
     }
+
+    /** Xác nhận đã nhận hàng (đơn đang giao). */
+    public void confirmReceived(ApiCallback<Order> callback) {
+        if (loadedId == null) return;
+        orderApi.confirmReceived(loadedId, updateOnSuccess(order, callback));
+    }
 }

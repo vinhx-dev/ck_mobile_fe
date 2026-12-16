@@ -37,10 +37,13 @@ public class OrderDetailFragment extends BaseFragment {
         ViewGroup layoutItems = view.findViewById(R.id.layoutItems);
         TextView textTotal = view.findViewById(R.id.textTotal);
         Button btnCancel = view.findViewById(R.id.btnCancel);
+        Button btnReceived = view.findViewById(R.id.btnReceived);
 
         // Sự kiện
         btnCancel.setOnClickListener(v -> vm.cancel(apiCallback(order ->
                 toast(getString(R.string.msg_order_cancelled)))));
+        btnReceived.setOnClickListener(v -> vm.confirmReceived(apiCallback(order ->
+                toast(getString(R.string.msg_order_received)))));
 
         // Render
         observe(vm.getOrder(), o -> {
@@ -64,6 +67,7 @@ public class OrderDetailFragment extends BaseFragment {
             }
             textTotal.setText(getString(R.string.order_total, Formatter.money(o.total)));
             btnCancel.setVisibility(o.canCancel() ? View.VISIBLE : View.GONE);
+            btnReceived.setVisibility(o.canConfirmReceived() ? View.VISIBLE : View.GONE);
         });
 
         vm.load(requireArguments().getInt(AppPages.ARG_ORDER_ID));

@@ -19,21 +19,34 @@ public final class InlineImageLoader {
     private static final int INLINE_LIMIT=2*1024*1024, URL_LIMIT=8*1024*1024;
     private static final ExecutorService POOL=Executors.newFixedThreadPool(2);
     private static final Handler MAIN=new Handler(Looper.getMainLooper());
-    private static final LruCache<String,Bitmap> CACHE=new LruCache<String,Bitmap>(8*1024*1024) {
+    // 1/6 bộ nhớ app cho ảnh đã giải mã: cuộn lên lại không phải tải/giải mã lại
+    private static final LruCache<String,Bitmap> CACHE=new LruCache<String,Bitmap>((int)Math.min(Integer.MAX_VALUE,Runtime.getRuntime().maxMemory()/6)) {
         @Override protected int sizeOf(String key,Bitmap image) { return image.getAllocationByteCount(); }
     };
     private InlineImageLoader() {}
 
     public interface Callback { void onLoaded(Bitmap bitmap); }
 
+    /** Hiện skeleton trong lúc tải; ảnh đã có trong cache thì hiện ngay; lỗi/không có ảnh thì dùng placeholder. */
     public static void load(ImageView view,String source,int placeholder) {
         Object request=new Object();
-        view.setTag(request); view.setImageResource(placeholder);
+        view.setTag(request);
+        if(source==null || source.trim().isEmpty()) { view.setImageResource(placeholder); return; }
+        Bitmap cached=cached(source);
+        if(cached!=null) { view.setImageBitmap(cached); return; }
+        view.setImageDrawable(new SkeletonDrawable());
         WeakReference<ImageView> target=new WeakReference<>(view);
         fetch(source,bitmap -> {
             ImageView current=target.get();
-            if(current!=null && current.getTag()==request && bitmap!=null) current.setImageBitmap(bitmap);
+            if(current==null || current.getTag()!=request) return;
+            if(bitmap!=null) current.setImageBitmap(bitmap); else current.setImageResource(placeholder);
         });
+    }
+
+    /** Ảnh đã giải mã sẵn trong bộ nhớ (hoặc null). */
+    public static Bitmap cached(String source) {
+        if(source==null || source.trim().isEmpty()) return null;
+        try { return CACHE.get(key(source)); } catch(Exception e) { return null; }
     }
 
     /** Returns a decoded image (or null), on the main thread, for screens that must validate it. */
@@ -100,7 +113,7 @@ public final class InlineImageLoader {
         BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);
         if(options.outWidth<1 || options.outHeight<1) return null;
         options.inSampleSize=1;
-        while(options.outWidth/options.inSampleSize>720 || options.outHeight/options.inSampleSize>720)
+        while(options.outWidth/options.inSampleSize>600 || options.outHeight/options.inSampleSize>600)
             options.inSampleSize*=2;
         options.inJustDecodeBounds=false;
         return BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);

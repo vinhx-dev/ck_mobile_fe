@@ -27,24 +27,37 @@ public final class CatalogRepository {
             for (int k = 0; k < tArr.length(); k++) tagList.add(tArr.optString(k));
         }
 
+        // Response rút gọn (danh sách/tìm kiếm) thiếu một số trường: thiếu thì giữ giá trị đã cache
+        // (từ /products/details) thay vì ghi đè bằng 0/rỗng, tránh báo nhầm hết hàng hay mất size.
+        ShopProduct old = ShopCatalog.get(j.optInt("id"));
+        boolean hasStock = j.has("quantity") || j.has("stock");
+        int stock = hasStock ? j.optInt("quantity", j.optInt("stock")) : (old != null ? old.stock : 0);
+        JSONArray sizeArr = j.optJSONArray("size");
+        List<String> sizeList = sizeArr != null ? sizes(sizeArr) : (old != null ? old.sizes : new ArrayList<>());
+        if (!j.has("tags") && old != null) tagList = new ArrayList<>(old.tags);
+        if (category.isEmpty() && old != null) category = old.category;
+        if (image.isEmpty() && old != null) image = old.imageUrl;
+        String description = j.has("description") ? j.optString("description") : (old != null ? old.description : "");
+
         ShopProduct p = new ShopProduct(
                 j.optInt("id"),
                 j.optString("name"),
                 j.optLong("price"),
-                j.optInt("quantity", j.optInt("stock")),
+                stock,
                 category,
-                j.optString("description"),
+                description,
                 image,
-                sizes(j.optJSONArray("size")),
-                j.optString("material", j.optString("chatLieu", "")),
-                j.optString("color", j.optString("mauSac", "")),
-                j.optString("style", j.optString("kieuDang", "")),
-                j.optString("sizeGuide", j.optString("huongDanChonSize", "")),
+                sizeList,
+                j.optString("material", j.optString("chatLieu", old != null ? old.material : "")),
+                j.optString("color", j.optString("mauSac", old != null ? old.color : "")),
+                j.optString("style", j.optString("kieuDang", old != null ? old.style : "")),
+                j.optString("sizeGuide", j.optString("huongDanChonSize", old != null ? old.sizeGuide : "")),
                 tagList
         );
-        p.soldCount = j.optInt("soldCount", 0);
+        p.soldCount = j.optInt("soldCount", old != null ? old.soldCount : 0);
         p.categoryId = j.isNull("categoryId") ? 0 : j.optLong("categoryId", 0);
         if (p.categoryId == 0 && raw instanceof JSONObject) p.categoryId = ((JSONObject) raw).optLong("id", 0);
+        if (p.categoryId == 0 && !j.has("categoryId") && !(raw instanceof JSONObject) && old != null) p.categoryId = old.categoryId;
         ShopCatalog.cache(p);
 
         Object rawForAi = j.opt("forAI");
@@ -69,13 +82,24 @@ public final class CatalogRepository {
         return result;
     }
 
+    /** Ảnh danh mục theo tên (lấy từ /categories), rỗng nếu danh mục không có ảnh. */
+    private static final Map<String, String> CATEGORY_IMAGES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static String categoryImage(String name) {
+        String image = name == null ? null : CATEGORY_IMAGES.get(name);
+        return image != null ? image : "";
+    }
+
     public void categories(ApiCallback<Map<String, Long>> cb) {
         api.get("/categories", null, data -> {
             Map<String, Long> categories = new LinkedHashMap<>();
             JSONArray array = (JSONArray) data;
             for (int i = 0; i < array.length(); i++) {
                 JSONObject category = array.getJSONObject(i);
-                categories.put(category.getString("name"), category.getLong("id"));
+                String name = category.getString("name");
+                categories.put(name, category.getLong("id"));
+                Category parsed = Category.fromJson(category);
+                CATEGORY_IMAGES.put(name, parsed.image);
             }
             return categories;
         }, cb);

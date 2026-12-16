@@ -343,7 +343,15 @@ public final class PageLayout {
             // Category results belong to Home, but pressing Home must still return to the catalogue.
             if (AppPages.PRODUCT_LIST.equals(route) && item.getItemId() == R.id.tabHome) {
                 AppRouter.toTab(page, "home");
+                return;
             }
+            // Bấm lại tab đang mở (vd. Trang chủ lần 2): để trang tự xử lý (cuộn lên đầu + tải lại)
+            if (page instanceof OnTabReselected) ((OnTabReselected) page).onTabReselected();
         });
+    }
+
+    /** Trang cài interface này sẽ được gọi khi người dùng bấm lại tab đang mở trên bottom bar. */
+    public interface OnTabReselected {
+        void onTabReselected();
     }
 }

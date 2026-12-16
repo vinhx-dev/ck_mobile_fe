@@ -26,6 +26,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_header_gradient"
+            android:layout_marginBottom="52dp"
             app:layout_constraintBottom_toTopOf="@+id/guidelineHeader"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -39,7 +40,7 @@
             android:contentDescription="@null"
             android:scaleType="fitXY"
             android:src="@drawable/header_bottom_tip"
-            app:layout_constraintBottom_toBottomOf="@id/viewHeaderBg"
+            app:layout_constraintTop_toBottomOf="@id/viewHeaderBg"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -52,7 +53,7 @@
             android:elevation="4dp"
             android:scaleType="centerCrop"
             android:src="@drawable/logo"
-            app:layout_constraintBottom_toBottomOf="@+id/viewHeaderBg"
+            app:layout_constraintBottom_toBottomOf="@+id/imgHeaderTip"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/viewHeaderBg"

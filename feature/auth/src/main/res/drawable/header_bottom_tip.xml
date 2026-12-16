@@ -1,21 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mũi nhọn cam chúc xuống, nền trong suốt để lộ đúng nền trang phía sau (không còn mảng trắng thừa) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="180dp"
     android:height="26dp"
     android:viewportWidth="360"
     android:viewportHeight="52">
-    <!-- Đỉnh nền trắng cắt nhọn sắc xảo và sâu:
-         - Phẳng 2 bên mép ở y=6
-         - Uốn lượn cong thanh thoát từ y=6 đâm sâu và hội tụ thành chóp nhọn sắc bén tại (180, 52)
-    -->
     <path
-        android:fillColor="#EFF5FF"
-        android:pathData="M 0,6
-                         L 115,6
-                         C 142,6 166,28 180,52
-                         C 194,28 218,6 245,6
-                         L 360,6
-                         L 360,52
-                         L 0,52
-                         Z" />
+        android:fillColor="#EB6A1B"
+        android:pathData="M 0,0 L 360,0 L 360,6 L 245,6
+                         C 218,6 194,28 180,52
+                         C 166,28 142,6 115,6
+                         L 0,6 Z" />
 </vector>

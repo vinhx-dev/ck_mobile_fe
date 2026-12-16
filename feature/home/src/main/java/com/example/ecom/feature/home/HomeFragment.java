@@ -10,7 +10,9 @@ import com.example.ecom.core.navigation.*;
 import com.example.ecom.core.ui.base.BaseFragment;
 import com.example.ecom.core.ui.shop.*;
 /** Home and category results share one catalogue and the same reusable product grid. */
-public class HomeFragment extends BaseFragment {
+public class HomeFragment extends BaseFragment implements com.example.ecom.core.ui.layout.PageLayout.OnTabReselected {
+    private RecyclerView grid;
+    private SwipeRefreshLayout swipe;
     public HomeFragment() {
         super(R.layout.fragment_home);
     }
@@ -32,12 +34,14 @@ public class HomeFragment extends BaseFragment {
         else if(vm.query.isEmpty())vm.query=requireArguments().getString(AppPages.ARG_QUERY,"");
 
         SwipeRefreshLayout swipeRefresh = view.findViewById(R.id.swipeRefreshLayout);
+        swipe = swipeRefresh;
         if (swipeRefresh != null) {
             swipeRefresh.setOnRefreshListener(vm::refresh);
         }
 
         LinearLayout host=view.findViewById(R.id.shopContent);
         RecyclerView grid=new RecyclerView(c);
+        this.grid=grid;
         grid.setClipToPadding(false);
         grid.setPadding(ShopViews.dp(c,11),0,ShopViews.dp(c,11),ShopViews.dp(c,96)); // chừa chỗ cho bottom bar nổi
         host.addView(grid,new LinearLayout.LayoutParams(-1,-1));
@@ -65,8 +69,17 @@ public class HomeFragment extends BaseFragment {
                     item.setGravity(Gravity.CENTER);
                     item.setPadding(0,0,0,ShopViews.dp(c,14));
                     ImageView icon=new ImageView(c);
-                    icon.setImageResource(ShopViews.icon(category));
-                    icon.setPadding(ShopViews.dp(c,14),ShopViews.dp(c,14),ShopViews.dp(c,14),ShopViews.dp(c,14));
+                    String image=CatalogRepository.categoryImage(category);
+                    if(image.isEmpty()) {
+                        // Danh mục chưa có ảnh: dùng icon mặc định
+                        icon.setImageResource(ShopViews.icon(category));
+                        icon.setPadding(ShopViews.dp(c,14),ShopViews.dp(c,14),ShopViews.dp(c,14),ShopViews.dp(c,14));
+                    } else {
+                        // Ảnh của danh mục, cắt tròn
+                        icon.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                        icon.setClipToOutline(true);
+                        com.example.ecom.core.ui.image.InlineImageLoader.load(icon,image,ShopViews.icon(category));
+                    }
                     // Viền tròn mảnh quanh icon danh mục (không nền màu)
                     android.graphics.drawable.GradientDrawable ring=new android.graphics.drawable.GradientDrawable();
                     ring.setShape(android.graphics.drawable.GradientDrawable.OVAL);
@@ -185,8 +198,11 @@ public class HomeFragment extends BaseFragment {
         }
         );
         vm.message.observe(getViewLifecycleOwner(),msg -> {
+            boolean loading="Đang tải sản phẩm…".equals(msg);
+            // Đang tải lần đầu: hiện card skeleton thay cho dòng chữ
+            products.showSkeleton(loading);
             note.setText(msg);
-            note.setVisibility(msg==null||msg.isEmpty()?View.GONE:View.VISIBLE);
+            note.setVisibility(msg==null||msg.isEmpty()||loading?View.GONE:View.VISIBLE);
             if (swipeRefresh != null && !"Đang tải sản phẩm…".equals(msg)) {
                 swipeRefresh.setRefreshing(false);
             }
@@ -196,10 +212,20 @@ public class HomeFragment extends BaseFragment {
         if(vm.searchMode) bindSearchBar(vm.query,vm::search);
         vm.load();
     }
-    @Override
-    public void onResume() {
-        super.onResume();
+    /** Bấm tab Trang chủ khi đang ở trang chủ: cuộn mượt lên đầu rồi gọi lại API. */
+    @Override public void onTabReselected() {
+        if (grid == null || getView() == null) return;
+        RecyclerView.LayoutManager lm = grid.getLayoutManager();
+        // Đang ở quá xa thì nhảy gần lên trước để cuộn mượt không quá lâu
+        if (lm instanceof GridLayoutManager && ((GridLayoutManager) lm).findFirstVisibleItemPosition() > 20) grid.scrollToPosition(20);
+        grid.smoothScrollToPosition(0);
+        if (swipe != null) swipe.setRefreshing(true);
         viewModel(HomeViewModel.class).refresh();
+    }
+    @Override public void onDestroyView() {
+        super.onDestroyView();
+        grid = null;
+        swipe = null;
     }
     @Override public void onSaveInstanceState(@NonNull Bundle out) {
         super.onSaveInstanceState(out);

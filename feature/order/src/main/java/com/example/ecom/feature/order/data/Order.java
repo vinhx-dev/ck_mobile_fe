@@ -27,8 +27,16 @@ public class Order {
         this.items = items;
     }
 
+    public static final String STATUS_SHIPPING = "SHIPPING";
+
+    /** Hủy được khi đang chờ xác nhận hoặc đang giao. */
     public boolean canCancel() {
-        return STATUS_PENDING.equals(status);
+        return STATUS_PENDING.equals(status) || STATUS_SHIPPING.equals(status);
+    }
+
+    /** Chỉ xác nhận đã nhận hàng khi đơn đang giao. */
+    public boolean canConfirmReceived() {
+        return STATUS_SHIPPING.equals(status);
     }
 
     public static Order fromJson(JSONObject j) throws JSONException {

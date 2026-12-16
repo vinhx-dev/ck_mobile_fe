@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="@color/shop_background">
 
-    <!-- Nội dung cuộn. Nút Thử đồ được ProductDetailFragment chuyển vào hàng tên sản phẩm khi tải xong -->
+    <!-- Nội dung cuộn + nút Thử đồ tròn nổi ở góc dưới phải, ngay trên nút Mua ngay -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -18,19 +18,33 @@
             android:layout_height="match_parent"
             android:orientation="vertical" />
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <!-- Nút Thử đồ: ô vuông 112dp bo 20dp, nghiêng 20° sang trái, ẩn ~70% ra ngoài mép phải màn hình;
+             icon móc quần áo đặt ở chỗ phần lộ ra rộng nhất, cách đều mép ô và mép màn hình (~17dp), nghiêng cùng ô vuông -->
+        <FrameLayout
             android:id="@+id/btnVirtualTryOn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="-88dp"
+            android:layout_marginBottom="36dp"
+            android:rotation="-20"
+            android:background="@drawable/bg_try_on_tab"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:contentDescription="@string/try_on_title"
-            android:src="@drawable/shop_shirt_filled"
-            app:backgroundTint="@color/primary"
-            app:fabSize="mini"
-            app:elevation="0dp"
-            app:pressedTranslationZ="0dp"
-            app:hoveredFocusedTranslationZ="0dp"
-            app:tint="@color/white" />
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="7dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_hanger"
+                app:tint="@color/primary" />
+        </FrameLayout>
     </FrameLayout>
 
     <LinearLayout

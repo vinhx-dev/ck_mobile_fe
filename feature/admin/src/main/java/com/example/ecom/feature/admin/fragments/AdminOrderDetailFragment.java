@@ -50,7 +50,7 @@ public class AdminOrderDetailFragment extends AdminFragment {
         }
         Button advance=root.findViewById(R.id.btnAdvanceOrder);
         advance.setVisibility(o.nextStatus()==null?View.GONE:View.VISIBLE);
-        advance.setText("PENDING".equals(o.status)?R.string.admin_order_ship:R.string.admin_order_complete);
+        advance.setText(R.string.admin_order_ship);
         root.findViewById(R.id.btnCancelOrder).setVisibility(o.canCancel()?View.VISIBLE:View.GONE);
     }
 }
