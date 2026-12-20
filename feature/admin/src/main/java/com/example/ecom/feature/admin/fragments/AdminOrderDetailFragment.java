@@ -37,7 +37,15 @@ public class AdminOrderDetailFragment extends AdminFragment {
         AdminUi.orderBadge(root.findViewById(R.id.textOrderStatus),o.status);
         AdminUi.text(root,R.id.textCustomerName,o.userName+"\n"+o.userEmail);
         AdminUi.text(root,R.id.textCustomerPhone,o.userPhone);
-        AdminUi.text(root,R.id.textCustomerAddress,o.userAddress);
+        // Có ghim bản đồ -> bấm địa chỉ mở ứng dụng bản đồ (Google Maps...) tới đúng vị trí.
+        TextView addressView=root.findViewById(R.id.textCustomerAddress);
+        addressView.setText(o.latitude==null?o.userAddress:o.userAddress+"\n📍 Xem trên bản đồ");
+        addressView.setOnClickListener(o.latitude==null?null:v-> {
+            android.net.Uri geo=android.net.Uri.parse("geo:"+o.latitude+","+o.longitude+"?q="+o.latitude+","+o.longitude);
+            try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,geo)); }
+            catch(android.content.ActivityNotFoundException e) { toast("Máy chưa có ứng dụng bản đồ"); }
+        });
+        AdminUi.text(root,R.id.textOrderPayment,o.paymentText()+(o.note.isEmpty()?"":"\nGhi chú: "+o.note));
         AdminUi.text(root,R.id.textOrderTotal,AdminUi.money(o.total()));
         LinearLayout items=root.findViewById(R.id.orderItems); items.removeAllViews();
         for(AdminOrderLine line:o.items) {

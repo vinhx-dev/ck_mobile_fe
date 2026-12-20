@@ -34,6 +34,16 @@ public final class ShopProduct {
         this.tags = tags != null ? java.util.Collections.unmodifiableList(new java.util.ArrayList<>(tags)) : java.util.Collections.emptyList();
     }
 
+    /** Ảnh admin gắn cờ dùng cho AI (thử đồ); rỗng = dùng ảnh đại diện. */
+    public String aiImage = "";
+
+    /** Ảnh dùng để ghép thử đồ: ảnh AI nếu có, không thì ảnh đại diện. */
+    public String tryOnImage() {
+        return aiImage != null && !aiImage.isEmpty() ? aiImage : imageUrl;
+    }
+
+    /** Mọi ảnh sản phẩm (ảnh đầu = imageUrl). Rỗng nếu server chưa gửi. */
+    public java.util.List<String> images = java.util.Collections.emptyList();
     /** Số lượng đã bán (server: soldCount). */
     public int soldCount;
     /** Id danh mục trên server (0 = chưa phân loại / không rõ). */

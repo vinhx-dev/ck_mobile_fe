@@ -38,6 +38,22 @@ public final class AdminShellController {
             else showMenu(v);
         }
         );
+        header.findViewById(R.id.adminChat).setOnClickListener(v -> AdminRouter.toAdminChats(nav));
+        com.example.ecom.core.ui.chat.ChatSocket socket = com.example.ecom.core.ui.chat.ChatSocket.get(activity);
+        TextView badge = header.findViewById(R.id.adminChatBadge);
+        com.example.ecom.core.ui.chat.ChatSocket.Listener badgeListener = new com.example.ecom.core.ui.chat.ChatSocket.Listener() {
+            @Override public void onMessage(com.example.ecom.core.ui.chat.ChatMessage m) {}
+            @Override public void onUnread(int count) {
+                badge.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
+                badge.setText(count > 99 ? "99+" : String.valueOf(count));
+            }
+        };
+        activity.getLifecycle().addObserver(new androidx.lifecycle.DefaultLifecycleObserver() {
+            @Override public void onStart(@androidx.annotation.NonNull androidx.lifecycle.LifecycleOwner o) {
+                socket.addListener(badgeListener); badgeListener.onUnread(socket.unread()); socket.start();
+            }
+            @Override public void onStop(@androidx.annotation.NonNull androidx.lifecycle.LifecycleOwner o) { socket.removeListener(badgeListener); }
+        });
         header.findViewById(R.id.adminNotifications).setOnClickListener(v-> {
             androidx.fragment.app.Fragment host=activity.getSupportFragmentManager().findFragmentById(R.id.adminNavHost);
             androidx.fragment.app.Fragment page=host==null?null:host.getChildFragmentManager().getPrimaryNavigationFragment();

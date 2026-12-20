@@ -29,30 +29,15 @@ public class ProfileFragment extends BaseFragment {
 
         // Thiết lập Bottom Navigation Bar
         BottomNavigationView bottomBar = view.findViewById(com.example.ecom.core.ui.R.id.bottomBar);
-        if (bottomBar != null) {
-            bottomBar.setSelectedItemId(com.example.ecom.core.ui.R.id.tabProfile);
-            bottomBar.setOnItemSelectedListener(item -> {
-                int itemId = item.getItemId();
-                if (itemId == com.example.ecom.core.ui.R.id.tabHome) {
-                    AppRouter.toTab(this, "home");
-                } else if (itemId == com.example.ecom.core.ui.R.id.tabOrders) {
-                    AppRouter.toTab(this, "orders");
-                } else if (itemId == com.example.ecom.core.ui.R.id.tabProfile) {
-                    AppRouter.toTab(this, "profile");
-                }
-                return false;
-            });
-        }
+        if (bottomBar != null) com.example.ecom.core.ui.layout.PageLayout.bindBottomBar(this, bottomBar, com.example.ecom.core.navigation.AppPages.PROFILE);
 
-        View.OnClickListener editProfile = v -> {
-            UiState<User> state = vm.getUser().getValue();
-            if (state == null || state.data == null) return; // chưa tải xong thông tin
-            EditProfileDialog.show(requireContext(), state.data, (name, phone, address) ->
-                    vm.updateProfile(name, phone, address, apiCallback(saved -> toast(getString(R.string.profile_saved)))));
-        };
+        // Bấm vào ô thông tin (avatar, tên, email) hoặc nút cài đặt -> trang sửa hồ sơ
+        View.OnClickListener editProfile = v -> AppRouter.toProfileEdit(this);
+        view.findViewById(R.id.cardUser).setOnClickListener(editProfile);
         view.findViewById(R.id.btnSettings).setOnClickListener(editProfile);
-        view.findViewById(R.id.btnEditProfile).setOnClickListener(editProfile);
+        view.findViewById(R.id.btnMyReviews).setOnClickListener(v -> AppRouter.toMyReviews(this));
         view.findViewById(R.id.btnPurchaseHistory).setOnClickListener(v -> AppRouter.toPurchaseHistory(this));
+        view.findViewById(R.id.btnAddressBook).setOnClickListener(v -> AppRouter.toAddresses(this));
 
         TextView textName = view.findViewById(R.id.textName);
         TextView textPhone = view.findViewById(R.id.textPhone);
@@ -77,6 +62,12 @@ public class ProfileFragment extends BaseFragment {
         observe(vm.getUser(), user -> {
             if (textName != null) textName.setText(user.name);
             if (textPhone != null) textPhone.setText(user.contact());
+            com.google.android.material.imageview.ShapeableImageView avatar = view.findViewById(R.id.imgAvatar);
+            if (avatar != null && !user.avatar.isEmpty()) {
+                avatar.setPadding(0, 0, 0, 0);
+                avatar.setImageTintList(null);
+                com.example.ecom.core.ui.image.InlineImageLoader.load(avatar, user.avatar, com.example.ecom.core.ui.R.drawable.ic_person);
+            }
         });
 
         // Render thống kê đơn hàng thật từ API

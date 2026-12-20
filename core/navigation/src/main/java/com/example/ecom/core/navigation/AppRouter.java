@@ -139,6 +139,44 @@ public final class AppRouter {
         navigate(nav(from), "cart", fade());
     }
 
+    public static void toProfileEdit(Fragment from) {
+        navigate(nav(from), "profile-edit", fade());
+    }
+
+    public static void toMyReviews(Fragment from) {
+        navigate(nav(from), "my-reviews", fade());
+    }
+
+    /** Mở chat CSKH. */
+    public static void toChat(Fragment from) {
+        navigate(nav(from), "chat?productId=&orderId=", fade());
+    }
+
+    /** Mở chat CSKH kèm sẵn thẻ sản phẩm / đơn hàng để gửi (0 = không có). */
+    public static void toChatAbout(Fragment from, long productId, long orderId) {
+        navigate(nav(from), "chat?productId=" + (productId > 0 ? productId : "") + "&orderId=" + (orderId > 0 ? orderId : ""), fade());
+    }
+
+    public static void toAddresses(Fragment from) {
+        navigate(nav(from), "addresses", fade());
+    }
+
+    /** addressId <= 0 -> thêm địa chỉ mới. */
+    public static void toAddressEdit(Fragment from, long addressId) {
+        navigate(nav(from), "address-edit?addressId=" + (addressId > 0 ? addressId : ""), fade());
+    }
+
+    /** Thanh toán các dòng giỏ hàng đã chọn. ids: id dòng giỏ, cách nhau dấu phẩy. */
+    public static void toCheckoutCart(Fragment from, String cartItemIds) {
+        navigate(nav(from), "checkout?cartItemIds=" + Uri.encode(cartItemIds) + "&productId=&quantity=1&size=", fade());
+    }
+
+    /** Mua ngay 1 sản phẩm -> trang thanh toán. */
+    public static void toBuyNow(Fragment from, int productId, int quantity, String size) {
+        navigate(nav(from), "checkout?cartItemIds=&productId=" + productId + "&quantity=" + quantity
+                + "&size=" + Uri.encode(size == null ? "" : size), fade());
+    }
+
     /** Chuyển tab ở bottom bar: luôn giữ trang chủ ở dưới cùng, không chồng nhiều tab lên nhau. */
     public static void toTab(Fragment from, String path) {
         NavOptions options = new NavOptions.Builder()

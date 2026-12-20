@@ -6,7 +6,7 @@
     android:background="#F6F7F9"
     android:orientation="vertical">
 
-    <!-- HEADER: Thanh bar màu cam #EB6A1B cao 56dp -->
+    <!-- HEADER: nền trắng, chữ đen, cao 56dp -->
     <RelativeLayout
         android:id="@+id/headerBar"
         android:layout_width="match_parent"
@@ -24,6 +24,25 @@
             android:textSize="18sp"
             android:fontFamily="sans-serif-medium" />
     </RelativeLayout>
+
+    <!-- TABS lọc theo trạng thái: nằm ngoài danh sách nên luôn dính dưới header; dài thì kéo ngang -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipOrderTabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="8dp"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true" />
+    </HorizontalScrollView>
 
     <View
         android:layout_width="match_parent"

@@ -42,6 +42,13 @@ public class ProfileApi {
         api.post("/users/me", body, data -> User.fromJson(Json.object(data)), cb);
     }
 
+    /** Đổi ảnh đại diện (multipart part "avatar"). */
+    public void uploadAvatar(com.example.ecom.core.api.FilePart file, ApiCallback<User> cb) {
+        java.util.List<com.example.ecom.core.api.FilePart> files = new java.util.ArrayList<>();
+        files.add(file);
+        api.upload("/users/me/avatar", new JSONObject(), files, data -> User.fromJson(Json.object(data)), cb);
+    }
+
     public void getShoppingStats(ApiCallback<ShoppingStats> cb) {
         api.get("/users/me/stats", null, data -> {
             JSONObject stats = Json.object(data);

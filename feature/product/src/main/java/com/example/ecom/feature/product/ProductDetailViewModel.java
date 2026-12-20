@@ -9,7 +9,6 @@ import com.example.ecom.feature.product.data.ProductApi;
 public class ProductDetailViewModel extends AndroidViewModel {
     public final MutableLiveData<ShopProduct> product=new MutableLiveData<>();
     public final MutableLiveData<String> error=new MutableLiveData<>();
-    public final MutableLiveData<Boolean> ordering=new MutableLiveData<>(false);
     private int loadedId=Integer.MIN_VALUE;
     private final SavedStateHandle savedState;
     public ProductDetailViewModel(@NonNull Application app, SavedStateHandle savedState) {
@@ -32,22 +31,6 @@ public class ProductDetailViewModel extends AndroidViewModel {
             }
             public void onError(String message,int code) {
                 error.setValue(message);
-            }
-        }
-        );
-    }
-    public void placeOrder(int qty,String size,ApiCallback<Integer> cb) {
-        ShopProduct p=product.getValue();
-        if(p==null||p.isSample()||Boolean.TRUE.equals(ordering.getValue()))return;
-        ordering.setValue(true);
-        new ProductApi(getApplication()).createOrder(p.id,qty,size,new ApiCallback<Integer>() {
-            public void onSuccess(Integer id) {
-                ordering.setValue(false);
-                cb.onSuccess(id);
-            }
-            public void onError(String m,int code) {
-                ordering.setValue(false);
-                cb.onError(m,code);
             }
         }
         );

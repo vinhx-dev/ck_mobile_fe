@@ -85,7 +85,7 @@ ecom_app/
 │           └── format/Formatter.java
 └── feature/                               mỗi feature: giao diện + Java + dữ liệu riêng
     ├── splash/   SplashFragment
-    ├── auth/     data/AuthApi · login/ (Fragment + ViewModel) · register/ (Fragment + ViewModel)
+    ├── auth/     login/ (Fragment + ViewModel) · register/ (Fragment + ViewModel)
     ├── home/     data/ProductApi, Product · HomeFragment, HomeViewModel, ProductAdapter
     ├── product/  data/ProductApi, Product · ProductDetailFragment, ProductDetailViewModel
     ├── order/    data/OrderApi, Order, OrderItem · list/ (...) · detail/ (...)

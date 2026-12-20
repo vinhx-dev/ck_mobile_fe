@@ -8,7 +8,6 @@
     <color name="admin_text_secondary">#697582</color>
     <color name="admin_border">#E6E9ED</color>
     <color name="admin_nav_inactive">#77818D</color>
-    <color name="admin_chart_fill">#1AC95127</color>
     <color name="admin_hero">#192A35</color>
     <color name="admin_hero_muted">#B7C5CF</color>
     <color name="admin_success">#237A57</color>

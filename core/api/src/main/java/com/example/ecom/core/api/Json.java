@@ -59,4 +59,25 @@ public final class Json {
     public static String string(JSONObject json, String key) {
         return json.isNull(key) ? "" : json.optString(key, "");
     }
+
+    /** Ảnh sản phẩm: server gửi mảng link (ảnh đầu = đại diện); dữ liệu cũ có thể là chuỗi. */
+    public static List<String> images(JSONObject json, String key) {
+        List<String> out = new java.util.ArrayList<>();
+        JSONArray arr = json.optJSONArray(key);
+        if (arr != null) {
+            for (int i = 0; i < arr.length(); i++) {
+                String url = arr.isNull(i) ? "" : arr.optString(i, "");
+                if (!url.isEmpty()) out.add(url);
+            }
+        } else if (!string(json, key).isEmpty()) {
+            out.add(string(json, key));
+        }
+        return out;
+    }
+
+    /** Ảnh đầu tiên (ảnh đại diện), "" nếu không có. */
+    public static String firstImage(JSONObject json, String key) {
+        List<String> all = images(json, key);
+        return all.isEmpty() ? "" : all.get(0);
+    }
 }

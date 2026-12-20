@@ -6,32 +6,36 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Header đồng bộ với trang Trạng thái: cao 56dp, tiêu đề căn giữa 18sp medium -->
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:background="#FFFFFF"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="12dp">
+        android:paddingHorizontal="16dp">
 
         <ImageButton
             android:id="@+id/headerBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Quay lại"
+            android:padding="4dp"
             android:src="@drawable/ic_arrow_back"
             app:tint="#202124" />
 
         <TextView
             android:id="@+id/headerTitle"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_centerInParent="true"
+            android:layout_marginHorizontal="40dp"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textColor="#202124"
             android:textSize="18sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:fontFamily="sans-serif-medium" />
+    </RelativeLayout>
 
     <include
         layout="@layout/part_content"

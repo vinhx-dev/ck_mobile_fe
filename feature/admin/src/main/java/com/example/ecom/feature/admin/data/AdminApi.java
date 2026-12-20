@@ -9,45 +9,40 @@ import java.util.*;
 public final class AdminApi {
     private final ApiClient api;
     public AdminApi(Context context) { api = ApiClient.getInstance(context); }
-    public void products(ApiCallback<List<AdminProduct>> cb) {
-        api.getAllPages("/products/search", null,
-                d -> Json.list(d, j -> j.getLong("id")), new ApiCallback<List<Long>>() {
-                    @Override public void onSuccess(List<Long> ids) { loadProductDetails(ids, cb); }
-                    @Override public void onError(String message, int code) { cb.onError(message, code); }
-                });
+    // ---------- Danh sách phân trang offset (dùng cho AdminPager) ----------
+
+    /** Một trang sản phẩm: tìm theo tên (không phân biệt dấu) + lọc danh mục ngay trên server. */
+    public void productsPage(String keyword, long categoryId, int page, ApiCallback<AdminPager.Page<AdminProduct>> cb) {
+        Map<String, String> query = pageQuery(page);
+        if (keyword != null && !keyword.isEmpty()) query.put("keyword", keyword);
+        if (categoryId > 0) query.put("categoryIds", String.valueOf(categoryId));
+        api.get("/products/search", query, d -> page(d, AdminProduct::fromJson), cb);
     }
-    /** Search returns summaries; inventory, category and sizes come from detail. */
-    private void loadProductDetails(List<Long> ids, ApiCallback<List<AdminProduct>> cb) {
-        if (ids.isEmpty()) { cb.onSuccess(Collections.emptyList()); return; }
-        class Loader {
-            final List<AdminProduct> products = new ArrayList<>(Collections.nCopies(ids.size(), null));
-            int next, remaining = ids.size();
-            boolean failed;
-            void complete(int index, AdminProduct product) {
-                if (failed) return;
-                products.set(index, product);
-                if (--remaining == 0) {
-                    List<AdminProduct> result = new ArrayList<>();
-                    for (AdminProduct item : products) if (item != null) result.add(item);
-                    cb.onSuccess(result);
-                } else loadNext();
-            }
-            void loadNext() {
-                if (failed || next == ids.size()) return;
-                int index = next++;
-                product(ids.get(index), new ApiCallback<AdminProduct>() {
-                    @Override public void onSuccess(AdminProduct value) { complete(index, value); }
-                    @Override public void onError(String message, int code) {
-                        // A product can be deleted between search and detail requests.
-                        if (code == 404) complete(index, null);
-                        else if (!failed) { failed = true; cb.onError(message, code); }
-                    }
-                });
-            }
-        }
-        Loader loader = new Loader();
-        for (int i = 0; i < Math.min(4, ids.size()); i++) loader.loadNext();
+    public void ordersPage(String status, Long userId, int page, ApiCallback<AdminPager.Page<AdminOrder>> cb) {
+        Map<String, String> query = pageQuery(page);
+        if (status != null) query.put("status", status);
+        if (userId != null) query.put("userId", userId.toString());
+        api.get("/admin/orders", query, d -> page(d, AdminOrder::fromJson), cb);
     }
+    public void usersPage(String keyword, String status, int page, ApiCallback<AdminPager.Page<AdminCustomer>> cb) {
+        Map<String, String> query = pageQuery(page);
+        if (keyword != null && !keyword.isEmpty()) query.put("keyword", keyword);
+        if (status != null) query.put("status", status);
+        api.get("/admin/users", query, d -> page(d, AdminCustomer::fromJson), cb);
+    }
+    private static Map<String, String> pageQuery(int page) {
+        Map<String, String> query = new HashMap<>();
+        query.put("paginationType", "offset");
+        query.put("page", String.valueOf(page));
+        query.put("size", String.valueOf(AdminPager.PAGE_SIZE));
+        return query;
+    }
+    /** data = { items, hasNext, totalItems } (PageResponse kiểu offset). */
+    private static <T> AdminPager.Page<T> page(Object data, Json.ItemParser<T> mapper) throws JSONException {
+        JSONObject j = Json.object(data);
+        return new AdminPager.Page<>(Json.list(j.getJSONArray("items"), mapper), j.optBoolean("hasNext"), j.optLong("totalItems", 0));
+    }
+
     public void product(long id, ApiCallback<AdminProduct> cb) {
         api.get("/products/details/" + id, null, d -> AdminProduct.fromJson(Json.object(d)), cb);
     }
@@ -57,8 +52,12 @@ public final class AdminApi {
     public void saveProduct(AdminProduct p, ApiCallback<AdminProduct> cb) {
         try {
             String path = p.id == 0 ? "/products" : "/products/" + p.id + "/update";
-            String newImage = p.includeImage ? p.image : null;
-            save(path, p.body(), newImage, "product", d -> AdminProduct.fromJson(Json.object(d)), cb);
+            List<FilePart> files = new java.util.ArrayList<>();
+            if (p.includeImage) for (String img : p.newImages) {
+                if (FilePart.isDataUrl(img)) files.add(FilePart.fromDataUrl("image", "product", img));
+            }
+            if (files.isEmpty()) api.post(path, p.body(), d -> AdminProduct.fromJson(Json.object(d)), cb);
+            else api.upload(path, p.body(), files, d -> AdminProduct.fromJson(Json.object(d)), cb);
         } catch (JSONException e) {
             cb.onError("Dữ liệu sản phẩm không hợp lệ", HttpStatus.BAD_REQUEST);
         }
@@ -109,10 +108,6 @@ public final class AdminApi {
         api.post("/admin/orders/" + id + "/status", ApiClient.json("status", status),
                 d -> AdminOrder.fromJson(Json.object(d)), cb);
     }
-    public void users(String keyword, String status, ApiCallback<List<AdminCustomer>> cb) {
-        Map<String, String> query = new HashMap<>(); query.put("keyword", keyword); query.put("status", status);
-        api.getAllPages("/admin/users", query, d -> Json.list(d, AdminCustomer::fromJson), cb);
-    }
     public void user(long id, ApiCallback<JSONObject> cb) { getObject("/admin/users/" + id, cb); }
     public void userStatus(long id, String status, ApiCallback<AdminCustomer> cb) {
         api.post("/admin/users/" + id + "/status", ApiClient.json("status", status),
@@ -138,7 +133,8 @@ public final class AdminApi {
             api.post(path, body, parser, cb);
             return;
         }
-        body.remove("image");
+        // Sản phẩm: giữ mảng ảnh phụ trong body; danh mục: image là chuỗi nên bỏ đi khi upload file.
+        if (!(body.opt("image") instanceof org.json.JSONArray)) body.remove("image");
         api.upload(path, body, Collections.singletonList(FilePart.fromDataUrl("image", imageName, newImage)), parser, cb);
     }
 }

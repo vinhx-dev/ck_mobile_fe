@@ -136,7 +136,7 @@ public class CartFragment extends BaseFragment implements CartAdapter.Listener {
             if (img.isEmpty() && row.has("product") && !row.isNull("product")) {
                 JSONObject pObj = row.optJSONObject("product");
                 if (pObj != null) {
-                    img = pObj.isNull("image") ? pObj.optString("imageUrl", "") : pObj.optString("image", "");
+                    img = com.example.ecom.core.api.Json.firstImage(pObj, pObj.has("image") ? "image" : "imageUrl");
                 }
             }
 
@@ -293,47 +293,11 @@ public class CartFragment extends BaseFragment implements CartAdapter.Listener {
             return;
         }
 
-        long total = adapter.calculateCheckedTotal();
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Xác nhận thanh toán")
-                .setMessage("Thanh toán " + checkedCount + " sản phẩm với tổng tiền " + Formatter.money(total) + "?")
-                .setPositiveButton("Đồng ý", (dialog, which) -> {
-                    if (busy) return;
-                    JSONArray ids = new JSONArray();
-                    for (LocalCart.CartItem item : adapter.getItems()) {
-                        if (item.checked) ids.put(Long.parseLong(item.key));
-                    }
-                    if (ids.length() == 0) return;
-                    busy = true;
-                    View view = requireView();
-                    api.post("/orders/checkout",
-                            ApiClient.json("cartItemIds", ids), data -> ((JSONArray) data).length(),
-                            new ApiCallback<Integer>() {
-                                @Override public void onSuccess(Integer count) {
-                                    busy = false;
-                                    for (LocalCart.CartItem item : adapter.getItems()) {
-                                        if (item.checked) {
-                                            UserActivityTracker.recordActivity(requireContext(), item.productId, UserActivityTracker.ACTION_PURCHASE);
-                                        }
-                                    }
-                                    if (getView() == null) return;
-                                    if (getView() != view) {
-                                        loadCartItems();
-                                        return;
-                                    }
-                                    toast("Đặt hàng thành công (" + count + " đơn)");
-                                    loadCartItems();
-                                    AppRouter.toTab(CartFragment.this, "orders");
-                                }
-
-                                @Override public void onError(String message, int code) {
-                                    busy = false;
-                                    if (getView() == view) toast(message);
-                                    if (getView() != null) loadCartItems();
-                                }
-                            });
-                })
-                .setNegativeButton("Bỏ qua", null)
-                .show();
+        // Sang trang thanh toán: xem lại đơn, nhập địa chỉ, chọn COD/VNPAY.
+        List<String> ids = new ArrayList<>();
+        for (LocalCart.CartItem item : adapter.getItems()) {
+            if (item.checked) ids.add(item.key);
+        }
+        AppRouter.toCheckoutCart(this, String.join(",", ids));
     }
 }

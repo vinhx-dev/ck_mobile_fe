@@ -20,6 +20,8 @@
                     <TextView android:id="@+id/textCustomerPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body"/>
                     <Space android:layout_width="1dp" android:layout_height="8dp"/>
                     <TextView android:id="@+id/textCustomerAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body" android:lineSpacingExtra="4dp"/>
+                    <Space android:layout_width="1dp" android:layout_height="8dp"/>
+                    <TextView android:id="@+id/textOrderPayment" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body" android:lineSpacingExtra="4dp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Heading" android:text="@string/admin_order_items" android:layout_marginTop="24dp" android:layout_marginBottom="12dp"/>

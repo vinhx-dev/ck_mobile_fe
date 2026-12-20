@@ -24,6 +24,8 @@ public class AdminUsersFragment extends AdminFragment {
         adapter = new AdminCustomerAdapter(item -> AdminRouter.toAdminUserDetail(this,item.id));
         RecyclerView list = view.findViewById(R.id.adminList);
         list.setLayoutManager(new LinearLayoutManager(requireContext())); list.setAdapter(adapter);
+        pageOnScroll(list);
+        pullToRefresh(view.findViewById(R.id.adminRefresh));
         AutoCompleteTextView filter = view.findViewById(R.id.inputUserStatus);
         List<String> choices = new ArrayList<>(); choices.add(getString(R.string.admin_all_statuses));
         for (String status : STATUSES) choices.add(AdminUi.userStatus(requireContext(), status));
@@ -33,11 +35,10 @@ public class AdminUsersFragment extends AdminFragment {
     }
     @Override protected void refresh() {
         handler.removeCallbacks(searchRequest);
-        this.<List<AdminCustomer>>load(cb -> adminViewModel.users(search.getText().toString().trim(),
-                selected==0?null:STATUSES[selected-1], cb), result -> {
-            adapter.submit(result);
-            AdminUi.text(root,R.id.textResultCount,getString(R.string.admin_results,result.size()));
-            root.findViewById(R.id.emptyState).setVisibility(result.isEmpty()?View.VISIBLE:View.GONE);
+        showPager(adminViewModel.userPager(search.getText().toString().trim(), selected==0?null:STATUSES[selected-1]), pager -> {
+            adapter.submit(new ArrayList<>(pager.items()));
+            AdminUi.text(root,R.id.textResultCount,getString(R.string.admin_results,(int) pager.total()));
+            root.findViewById(R.id.emptyState).setVisibility(pager.items().isEmpty()?View.VISIBLE:View.GONE);
         });
     }
     @Override public void onDestroyView() { handler.removeCallbacks(searchRequest); super.onDestroyView(); }

@@ -47,6 +47,15 @@ public final class AppPages {
     public static final String VIRTUAL_TRY_ON = "virtual-try-on/{productId}";
     public static final String ORDER_DETAIL = "order/{orderId}";
     public static final String CART = "cart";
+    public static final String PROFILE_EDIT = "profile-edit";
+    public static final String MY_REVIEWS = "my-reviews";
+    /** Chat CSKH; productId/orderId: gửi kèm thẻ sản phẩm/đơn hàng. */
+    public static final String CHAT = "chat?productId={productId}&orderId={orderId}";
+    /** Sổ địa chỉ và trang thêm/sửa 1 địa chỉ (addressId rỗng = thêm mới). */
+    public static final String ADDRESSES = "addresses";
+    public static final String ADDRESS_EDIT = "address-edit?addressId={addressId}";
+    /** Trang thanh toán: từ giỏ (cartItemIds="1,2") hoặc mua ngay (productId + quantity + size). */
+    public static final String CHECKOUT = "checkout?cartItemIds={cartItemIds}&productId={productId}&quantity={quantity}&size={size}";
     public static final String VERIFY_OTP = "verify_otp?email={email}";
 
     // Tên tham số (đọc bằng getArguments() trong Fragment)
@@ -56,6 +65,10 @@ public final class AppPages {
     public static final String ARG_PRODUCT_IMAGE = "productImage";
     public static final String ARG_ORDER_ID = "orderId";
     public static final String ARG_EMAIL = "email";
+    public static final String ARG_CART_ITEM_IDS = "cartItemIds";
+    public static final String ARG_ADDRESS_ID = "addressId";
+    public static final String ARG_QUANTITY = "quantity";
+    public static final String ARG_SIZE = "size";
 
     private static final String FEATURE = "com.example.ecom.feature.";
 
@@ -76,8 +89,8 @@ public final class AppPages {
         r.page(PRODUCT_LIST, FEATURE + "home.HomeFragment", LayoutType.MAIN, LOGIN_REQUIRED).stringArg("category", "");
         r.page(SEARCH,          FEATURE + "home.HomeFragment",                  LayoutType.MAIN,   LOGIN_REQUIRED)
                 .stringArg(ARG_QUERY, "");
-        r.page(IMAGE_SEARCH,    FEATURE + "product.search.ImageSearchFragment", LayoutType.BACK,   LOGIN_REQUIRED)
-                .title("Tìm kiếm bằng ảnh");
+        // Camera tràn toàn màn hình, header tự vẽ đè lên camera
+        r.page(IMAGE_SEARCH,    FEATURE + "product.search.ImageSearchFragment", LayoutType.NONE,   LOGIN_REQUIRED);
         r.page(IMAGE_RESULTS,   FEATURE + "home.HomeFragment",                  LayoutType.MAIN,   LOGIN_REQUIRED)
                 .stringArg(ARG_IDS, "");
         r.page(ORDERS,          FEATURE + "order.list.OrdersFragment",          LayoutType.NONE,   LOGIN_REQUIRED);
@@ -94,7 +107,26 @@ public final class AppPages {
         r.page(ORDER_DETAIL,    FEATURE + "order.detail.OrderDetailFragment",   LayoutType.BACK,   LOGIN_REQUIRED)
                 .title("Chi tiết đơn hàng")
                 .intArg(ARG_ORDER_ID);
+        r.page(PROFILE_EDIT,    FEATURE + "profile.edit.ProfileEditFragment",   LayoutType.BACK,   LOGIN_REQUIRED)
+                .title("Sửa hồ sơ");
+        r.page(MY_REVIEWS,      FEATURE + "profile.review.MyReviewsFragment",   LayoutType.BACK,   LOGIN_REQUIRED)
+                .title("Sản phẩm đã đánh giá");
+        r.page(CHAT,            FEATURE + "profile.chat.ChatFragment",          LayoutType.BACK,   LOGIN_REQUIRED)
+                .title("CSKH")
+                .stringArg(ARG_PRODUCT_ID, "")
+                .stringArg(ARG_ORDER_ID, "");
         r.page(CART,            FEATURE + "order.cart.CartFragment",            LayoutType.NONE,   LOGIN_REQUIRED);
+        r.page(ADDRESSES,       FEATURE + "profile.address.AddressListFragment", LayoutType.BACK,  LOGIN_REQUIRED)
+                .title("Địa chỉ của tôi");
+        r.page(ADDRESS_EDIT,    FEATURE + "profile.address.AddressEditFragment", LayoutType.BACK,  LOGIN_REQUIRED)
+                .title("Địa chỉ giao hàng")
+                .stringArg(ARG_ADDRESS_ID, "");
+        r.page(CHECKOUT,        FEATURE + "order.checkout.CheckoutFragment",    LayoutType.BACK,   LOGIN_REQUIRED)
+                .title("Thanh toán")
+                .stringArg(ARG_CART_ITEM_IDS, "")
+                .stringArg(ARG_PRODUCT_ID, "")
+                .stringArg(ARG_QUANTITY, "1")
+                .stringArg(ARG_SIZE, "");
 
         // Trang mở đầu tiên
         r.start(SPLASH);

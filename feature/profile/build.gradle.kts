@@ -22,4 +22,5 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":core:navigation"))
     implementation(libs.constraintlayout)
+    implementation(libs.osmdroid)
 }

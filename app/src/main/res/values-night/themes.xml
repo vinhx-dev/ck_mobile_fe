@@ -6,5 +6,14 @@
         <item name="android:fontFamily">sans</item>
         <item name="android:colorBackground">@color/shop_background</item>
         <item name="colorSurface">@color/white</item>
+        <!-- Mọi nút MaterialButton bo góc 6dp (đồng bộ toàn app) -->
+        <item name="materialButtonStyle">@style/Shop.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Shop.Button.Outlined</item>
+    </style>
+    <style name="Shop.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">6dp</item>
+    </style>
+    <style name="Shop.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">6dp</item>
     </style>
 </resources>

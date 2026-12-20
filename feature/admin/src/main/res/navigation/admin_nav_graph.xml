@@ -46,4 +46,7 @@
         <argument android:name="adminUserId" app:argType="long" />
     </fragment>
 
+    <fragment android:id="@id/adminChatsFragment" android:name="com.example.ecom.feature.admin.fragments.AdminChatsFragment" android:label="Tin nhắn khách hàng" />
+
+    <fragment android:id="@id/adminChatFragment" android:name="com.example.ecom.feature.admin.fragments.AdminChatFragment" android:label="Tin nhắn" />
 </navigation>

@@ -19,7 +19,7 @@ public final class ShopViews {
     }
     public static LinearLayout column(Context c) {
         LinearLayout l=new LinearLayout(c);
-        l.setOrientation(1);
+        l.setOrientation(LinearLayout.VERTICAL);
         return l;
     }
     public static LinearLayout row(Context c) {
@@ -53,7 +53,7 @@ public final class ShopViews {
         b.setText(title);
         b.setTextColor(Color.WHITE);
         b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ORANGE));
-        b.setCornerRadius(dp(c,12));
+        b.setCornerRadius(dp(c,6));
         b.setAllCaps(false);
         b.setMinHeight(dp(c,48));
         return b;

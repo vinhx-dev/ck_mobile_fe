@@ -14,6 +14,8 @@ public final class AdminRouter {
     public static final String ARG_ADMIN_PRODUCT_ID = "adminProductId";
     public static final String ARG_ADMIN_ORDER_ID = "adminOrderId";
     public static final String ARG_ADMIN_USER_ID = "adminUserId";
+    public static final String ARG_CHAT_CUSTOMER_ID = "chatCustomerId";
+    public static final String ARG_CHAT_CUSTOMER_NAME = "chatCustomerName";
 
     private AdminRouter() {}
 
@@ -40,6 +42,18 @@ public final class AdminRouter {
 
     public static void toAdminUserDetail(Fragment from, long id) {
         detail(from, R.id.adminUserDetailFragment, ARG_ADMIN_USER_ID, id);
+    }
+
+    public static void toAdminChats(NavController nav) {
+        if (nav.getCurrentDestination() != null && nav.getCurrentDestination().getId() == R.id.adminChatsFragment) return;
+        nav.navigate(R.id.adminChatsFragment);
+    }
+
+    public static void toAdminChat(Fragment from, long customerId, String name) {
+        Bundle args = new Bundle();
+        args.putLong(ARG_CHAT_CUSTOMER_ID, customerId);
+        args.putString(ARG_CHAT_CUSTOMER_NAME, name);
+        nav(from).navigate(R.id.adminChatFragment, args);
     }
 
     public static boolean isTab(int destination) {

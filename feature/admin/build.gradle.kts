@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":core:api"))
     implementation(project(":core:ui"))
     implementation(project(":core:navigation"))
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation(libs.constraintlayout)
     implementation(libs.navigation.fragment)
     implementation(libs.lifecycle.viewmodel)

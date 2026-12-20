@@ -81,6 +81,44 @@ public abstract class AdminFragment extends BaseFragment {
         banner.setVisibility(View.VISIBLE); banner.setBackgroundResource(R.drawable.admin_error_surface);
         stateText.setText(errorMessage(message,status));
     }
+    /**
+     * Danh sách phân trang offset: có cache thì hiện ngay (không gọi API), chưa có thì tải trang đầu.
+     * Gắn {@link #pageOnScroll} cho RecyclerView để cuộn gần cuối tự tải trang kế.
+     */
+    protected <T> void showPager(com.example.ecom.feature.admin.data.AdminPager<T> pager,
+                                 Consumer<com.example.ecom.feature.admin.data.AdminPager<T>> render) {
+        currentPager=pager; currentRender=p -> render.accept(pager);
+        this.<com.example.ecom.feature.admin.data.AdminPager<T>>load(pager::ensureLoaded,render);
+    }
+    private com.example.ecom.feature.admin.data.AdminPager<?> currentPager;
+    private Consumer<Object> currentRender;
+    /** Cuộn tới gần cuối danh sách -> tải thêm 1 trang của pager đang hiện. */
+    protected void pageOnScroll(androidx.recyclerview.widget.RecyclerView list) {
+        list.addOnScrollListener(new androidx.recyclerview.widget.RecyclerView.OnScrollListener() {
+            @Override public void onScrolled(@NonNull androidx.recyclerview.widget.RecyclerView rv,int dx,int dy) {
+                com.example.ecom.feature.admin.data.AdminPager<?> pager=currentPager;
+                if(dy<=0 || pager==null || !pager.hasNext() || pager.loading()) return;
+                androidx.recyclerview.widget.LinearLayoutManager lm=(androidx.recyclerview.widget.LinearLayoutManager)rv.getLayoutManager();
+                if(lm==null || lm.findLastVisibleItemPosition()<lm.getItemCount()-5) return;
+                loadNextPage(pager);
+            }
+        });
+    }
+    private <T> void loadNextPage(com.example.ecom.feature.admin.data.AdminPager<T> pager) {
+        final View view=root;
+        pager.loadMore(new ApiCallback<com.example.ecom.feature.admin.data.AdminPager<T>>() {
+            public void onSuccess(com.example.ecom.feature.admin.data.AdminPager<T> p) {
+                if(root==view && isAdded() && currentPager==p && currentRender!=null) currentRender.accept(p);
+            }
+            public void onError(String message,int status) { if(root==view && isAdded()) toast(errorMessage(message,status)); }
+        });
+    }
+    /** Kéo xuống để làm mới: bỏ cache rồi tải lại màn hiện tại (dữ liệu khách vừa tạo, vd đơn mới). */
+    protected void pullToRefresh(androidx.swiperefreshlayout.widget.SwipeRefreshLayout layout) {
+        layout.setColorSchemeResources(R.color.admin_primary);
+        layout.setOnRefreshListener(() -> { adminViewModel.invalidate(); refresh(); layout.setRefreshing(false); });
+    }
+
     protected <T> void load(Consumer<ApiCallback<T>> request,Consumer<T> render) {
         final View view=root; final int current=++generation; loading=true;
         if(!loaded) root.setVisibility(View.GONE);

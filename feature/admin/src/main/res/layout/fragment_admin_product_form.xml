@@ -45,7 +45,9 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Heading" android:text="@string/admin_images" android:layout_marginTop="24dp" android:layout_marginBottom="12dp"/>
             <com.google.android.material.card.MaterialCardView style="@style/Admin.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
-                    <ImageView android:id="@+id/productImagePreview" android:layout_width="match_parent" android:layout_height="168dp" android:scaleType="fitCenter" android:background="@drawable/admin_image_background" android:padding="24dp" android:contentDescription="@string/admin_images" android:src="@drawable/admin_image_placeholder"/>
+                    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+                        <LinearLayout android:id="@+id/productImageStrip" android:layout_width="wrap_content" android:layout_height="104dp" android:orientation="horizontal"/>
+                    </HorizontalScrollView>
                     <Space android:layout_width="1dp" android:layout_height="18dp"/>
                     <TextView android:id="@+id/textImageInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:saveEnabled="false" android:textAppearance="@style/Admin.Body" android:text="@string/admin_image_empty"/>
                     <Space android:layout_width="1dp" android:layout_height="8dp"/>

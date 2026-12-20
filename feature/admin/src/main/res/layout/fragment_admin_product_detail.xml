@@ -30,6 +30,10 @@
                     <TextView android:id="@+id/textProductColors" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Body"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+            <!-- Thống kê đánh giá: điểm trung bình, số lượng từng mức sao, danh sách đánh giá -->
+            <com.google.android.material.card.MaterialCardView style="@style/Admin.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <FrameLayout android:id="@+id/productReviews" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingBottom="20dp"/>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/admin_background">

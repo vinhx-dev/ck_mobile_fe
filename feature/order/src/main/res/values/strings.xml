@@ -1,14 +1,26 @@
 <resources>
-    <string name="empty_orders">Bạn chưa có đơn hàng nào</string>
     <string name="order_items">Sản phẩm</string>
     <string name="btn_cancel_order">Hủy đơn hàng</string>
-    <string name="order_code">Đơn hàng #%1$d</string>
     <string name="msg_order_cancelled">Đã hủy đơn hàng</string>
     <string name="btn_order_received">Đã nhận được hàng</string>
     <string name="msg_order_received">Cảm ơn bạn! Đã xác nhận nhận hàng</string>
     <string name="order_status">Trạng thái: %1$s</string>
     <string name="order_date">Ngày đặt: %1$s</string>
     <string name="order_address">Giao đến: %1$s</string>
-    <string name="order_item_line">• %1$s  x%2$d  —  %3$s</string>
     <string name="order_total">Tổng: %1$s</string>
+    <!-- Trang thanh toán -->
+    <string name="checkout_total_label">Tổng thanh toán</string>
+    <string name="checkout_place_order">Đặt hàng</string>
+    <string name="checkout_pay_vnpay">Thanh toán</string>
+    <string name="checkout_shipping">Thông tin giao hàng</string>
+    <string name="checkout_items">Sản phẩm</string>
+    <string name="checkout_payment">Phương thức thanh toán</string>
+    <string name="checkout_cod">Thanh toán khi nhận hàng (COD)</string>
+    <string name="checkout_vnpay">Thanh toán trực tuyến</string>
+    <string name="checkout_change_address">Thay đổi địa chỉ</string>
+    <string name="checkout_pick_address">Chọn địa chỉ giao hàng</string>
+    <string name="checkout_manage_address">Quản lý địa chỉ</string>
+    <string name="checkout_default_address">Mặc định</string>
+    <string name="order_payment">Thanh toán: %1$s</string>
+    <string name="btn_pay_again">Thanh toán</string>
 </resources>

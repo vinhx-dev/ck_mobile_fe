@@ -6,7 +6,7 @@
     android:background="#F6F7F9"
     android:orientation="vertical">
 
-    <!-- HEADER BAR (56dp, cam #EB6A1B) -->
+    <!-- HEADER BAR (56dp, nền trắng, chữ đen) -->
     <RelativeLayout
         android:id="@+id/headerBar"
         android:layout_width="match_parent"

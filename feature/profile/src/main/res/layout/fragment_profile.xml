@@ -6,7 +6,7 @@
     android:background="#F6F7F9"
     android:orientation="vertical">
 
-    <!-- HEADER: Thanh bar màu cam #EB6A1B cao 56dp -->
+    <!-- HEADER: nền trắng, chữ đen, cao 56dp -->
     <RelativeLayout
         android:id="@+id/headerBar"
         android:layout_width="match_parent"
@@ -57,6 +57,10 @@
 
             <!-- 1. KHU VỰC THÔNG TIN USER (Card trắng bo góc 12dp) -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardUser"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="#FFFFFF"
@@ -312,9 +316,9 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- MENU: SỬA THÔNG TIN -->
+            <!-- MENU: SỔ ĐỊA CHỈ -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/btnEditProfile"
+                android:id="@+id/btnAddressBook"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="12dp"
@@ -335,14 +339,57 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/ic_menu_address" />
+                        android:src="@drawable/ic_map_pin" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="@string/profile_edit_title"
+                        android:text="@string/address_book"
+                        android:textColor="#212121"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- MENU: SẢN PHẨM ĐÃ ĐÁNH GIÁ -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnMyReviews"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_star"
+                        app:tint="#FFB020" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Sản phẩm đã đánh giá"
                         android:textColor="#212121"
                         android:textSize="15sp" />
 
@@ -364,7 +411,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="26dp"
+                app:cardCornerRadius="6dp"
                 app:cardElevation="0dp"
                 app:cardPreventCornerOverlap="false">
 

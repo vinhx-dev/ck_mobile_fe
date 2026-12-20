@@ -21,9 +21,12 @@ fun setting(name: String): String? = providers.gradleProperty(name).orNull
     ?: localProperties.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
 
 val serverUrl: String = (setting("server.url") ?: "http://10.0.2.2:8000/").trimEnd('/') + "/"
-val baseUrl: String = serverUrl + "api/"                 // backend Spring
-val imageSearchBaseUrl: String = serverUrl + "search/"   // AI_search_img
-val tryOnBaseUrl: String = serverUrl + "tryon/api/"      // AI_create_img
+// Chạy không có gateway (dev, không Docker): đặt riêng từng service trong local.properties
+//   api.url=http://10.0.2.2:8080/api/   search.url=http://10.0.2.2:8082/   tryon.url=http://10.0.2.2:8081/api/
+fun slash(url: String) = url.trimEnd('/') + "/"
+val baseUrl: String = setting("api.url")?.let(::slash) ?: (serverUrl + "api/")                 // backend Spring
+val imageSearchBaseUrl: String = setting("search.url")?.let(::slash) ?: (serverUrl + "search/") // AI_search_img
+val tryOnBaseUrl: String = setting("tryon.url")?.let(::slash) ?: (serverUrl + "tryon/api/")     // AI_create_img
 
 // Fail during the build instead of crashing the first time a service is used.
 fun serviceUrlLiteral(value: String): String {

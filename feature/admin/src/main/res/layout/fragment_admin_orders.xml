@@ -31,7 +31,9 @@
         <TextView android:id="@+id/textResultCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAppearance="@style/Admin.Kicker" android:layout_marginTop="14dp"/>
     </LinearLayout>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/adminList" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingHorizontal="20dp" android:paddingBottom="20dp"/>
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/adminRefresh" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/adminList" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingHorizontal="20dp" android:paddingBottom="20dp"/>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/emptyState" android:layout_gravity="center" android:paddingHorizontal="28dp" android:visibility="gone">
             <ImageView android:layout_width="78dp" android:layout_height="78dp" android:src="@drawable/admin_ic_cart" app:tint="@color/admin_primary" android:contentDescription="@null" android:layout_gravity="center_horizontal" android:padding="18dp" android:minWidth="78dp" android:minHeight="78dp"/>
             <Space android:layout_width="1dp" android:layout_height="20dp"/>

@@ -25,6 +25,7 @@ public final class Formatter {
             case "PENDING": return "Chờ xử lý";
             case "SHIPPING": return "Đang giao";
             case "COMPLETED": return "Hoàn thành";
+            case "DELIVERED": return "Đã giao";
             case "CANCELLED": return "Đã hủy";
             default: return status;
         }

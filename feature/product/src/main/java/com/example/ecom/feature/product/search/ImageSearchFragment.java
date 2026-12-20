@@ -72,13 +72,8 @@ public class ImageSearchFragment extends BaseFragment {
         upload = view.findViewById(R.id.btnUpload);
         flip = view.findViewById(R.id.btnFlip);
 
-        // Trang này: icon quay lại + tiêu đề màu cam
-        int orange = ContextCompat.getColor(requireContext(), com.example.ecom.core.ui.R.color.primary);
-        View root = view.getRootView();
-        android.widget.ImageView back = root.findViewById(com.example.ecom.core.ui.R.id.headerBack);
-        TextView title = root.findViewById(com.example.ecom.core.ui.R.id.headerTitle);
-        if (back != null) back.setImageTintList(android.content.res.ColorStateList.valueOf(orange));
-        if (title != null) title.setTextColor(orange);
+        // Header riêng nằm đè lên camera (trang dùng LayoutType.NONE)
+        view.findViewById(R.id.btnImageSearchBack).setOnClickListener(v -> AppRouter.back(this));
 
         capture.setOnClickListener(v -> takePhoto());
         upload.setOnClickListener(v -> { if (!busy) pickImage.launch("image/*"); });
@@ -116,7 +111,14 @@ public class ImageSearchFragment extends BaseFragment {
                     // Máy không có camera hướng này: quay về hướng còn lại
                     lens = lens == CameraSelector.LENS_FACING_BACK ? CameraSelector.LENS_FACING_FRONT : CameraSelector.LENS_FACING_BACK;
                     selector = new CameraSelector.Builder().requireLensFacing(lens).build();
-                    if (!provider.hasCamera(selector)) { showCameraMessage("Không tìm thấy camera.\nHãy tải ảnh lên bằng nút bên trái."); return; }
+                    if (!provider.hasCamera(selector)) {
+                        // Camera không báo hướng trước/sau (vd. emulator, webcam ngoài): dùng camera đầu tiên có sẵn
+                        if (provider.getAvailableCameraInfos().isEmpty()) {
+                            showCameraMessage("Không tìm thấy camera.\nHãy tải ảnh lên bằng nút bên trái.");
+                            return;
+                        }
+                        selector = provider.getAvailableCameraInfos().get(0).getCameraSelector();
+                    }
                 }
                 Preview p = new Preview.Builder().build();
                 p.setSurfaceProvider(preview.getSurfaceProvider());

@@ -1,17 +1,9 @@
 <resources>
     <string name="action_back">Quay lại</string>
     <string name="action_cancel">Huỷ</string>
-    <string name="action_save">Lưu</string>
     <string name="action_delete">Xoá</string>
 
     <!-- Hồ sơ -->
-    <string name="profile_edit_title">Sửa thông tin cá nhân</string>
-    <string name="profile_full_name">Họ tên</string>
-    <string name="profile_phone">Số điện thoại</string>
-    <string name="profile_address">Địa chỉ</string>
-    <string name="profile_saved">Đã cập nhật thông tin</string>
-    <string name="profile_error_name">Họ tên từ 1 đến 100 ký tự</string>
-    <string name="profile_error_phone">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0</string>
     <string name="profile_logged_out">Đã đăng xuất</string>
 
     <!-- Lịch sử mua hàng -->
@@ -24,4 +16,32 @@
     <string name="purchase_history_clear_confirm">Xoá toàn bộ lịch sử mua hàng? Thao tác này không thể hoàn tác.</string>
     <string name="purchase_history_deleted">Đã xoá khỏi lịch sử</string>
     <string name="purchase_history_cleared">Đã xoá toàn bộ lịch sử</string>
+    <!-- Sổ địa chỉ -->
+    <string name="address_book">Địa chỉ của tôi</string>
+    <string name="address_add">Thêm địa chỉ mới</string>
+    <string name="address_empty">Chưa có địa chỉ nào.\nBấm \"Thêm địa chỉ mới\" để bắt đầu.</string>
+    <string name="address_default">Mặc định</string>
+    <string name="address_has_location">Đã ghim trên bản đồ</string>
+    <string name="address_edit">Sửa</string>
+    <string name="address_set_default">Đặt mặc định</string>
+    <string name="address_delete">Xóa</string>
+    <string name="address_delete_confirm">Xóa địa chỉ này?</string>
+    <string name="address_receiver_name">Tên người nhận</string>
+    <string name="address_receiver_phone">Số điện thoại</string>
+    <string name="address_detail">Địa chỉ (số nhà, đường, phường, quận, tỉnh)</string>
+    <string name="address_label">Tên gợi nhớ (vd. Nhà, Công ty)</string>
+    <string name="address_make_default">Đặt làm địa chỉ mặc định</string>
+    <string name="address_save">Lưu địa chỉ</string>
+    <string name="address_saved">Đã lưu địa chỉ</string>
+    <string name="address_required">Không được để trống</string>
+    <string name="address_phone_invalid">Số điện thoại 10 số, bắt đầu bằng 0</string>
+    <string name="address_not_found">Không tìm thấy địa chỉ</string>
+    <string name="address_my_location">Vị trí của tôi</string>
+    <string name="address_map_hint">Kéo bản đồ để đặt ghim đúng vị trí giao hàng, hoặc bấm nút định vị.</string>
+    <string name="address_looking_up">Đang tìm địa chỉ…</string>
+    <string name="address_lookup_failed">Không tra được địa chỉ tại điểm này, vui lòng nhập tay.</string>
+    <string name="address_locating">Đang lấy vị trí hiện tại…</string>
+    <string name="address_location_denied">Bạn chưa cho phép truy cập vị trí</string>
+    <string name="address_location_off">Hãy bật Vị trí (GPS) trên điện thoại</string>
+    <string name="address_location_failed">Không lấy được vị trí hiện tại</string>
 </resources>

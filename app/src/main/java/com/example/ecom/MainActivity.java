@@ -42,6 +42,10 @@ public class MainActivity extends AppCompatActivity {
         Context app = getApplicationContext();
         AppRouter.install(nav, () -> new TokenManager(app).isLoggedIn());
         requestLocalNetworkPermission();
+        // Thông báo tin nhắn CSKH (Android 13+ phải xin quyền)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1002);
+        }
     }
 
     @Override

@@ -7,5 +7,4 @@
     <dimen name="button_height">48dp</dimen>
     <dimen name="text_size_button">16sp</dimen>
     <dimen name="text_size_link">13sp</dimen>
-    <dimen name="text_size_other">13sp</dimen>
 </resources>

@@ -12,5 +12,5 @@
     android:textAllCaps="false"
     android:textColor="@color/primary"
     android:letterSpacing="0"
-    app:cornerRadius="12dp"
+    app:cornerRadius="6dp"
     app:strokeColor="@color/primary" />

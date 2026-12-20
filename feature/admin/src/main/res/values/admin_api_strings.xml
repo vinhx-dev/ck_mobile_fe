@@ -14,13 +14,10 @@
     <string name="admin_user_active">Đang hoạt động</string>
     <string name="admin_user_pending">Chưa kích hoạt</string>
     <string name="admin_user_blocked">Đã khóa</string>
-    <string name="admin_no_category">Không có danh mục</string>
     <string name="admin_sizes_csv">Size (ngăn cách bằng dấu phẩy)</string>
     <string name="admin_sold_count_label">Số lượng đã bán</string>
-    <string name="admin_for_ai">forAI (JSON; null để xóa)</string>
     <string name="admin_error_size">Mỗi size dài 1–50 ký tự, ngăn cách bằng dấu phẩy.</string>
     <string name="admin_error_nonnegative">Nhập số nguyên không âm.</string>
-    <string name="admin_error_json">Nhập JSON hợp lệ hoặc null.</string>
     <string name="admin_error_price_decimal">Giá từ 0 đến 9.999.999.999.999,99; tối đa 2 chữ số thập phân.</string>
     <string name="admin_sold_count">Đã bán: %1$d</string>
     <string name="admin_order_line_server">Size %1$s · SL %2$d</string>
@@ -37,6 +34,5 @@
     <string name="admin_top_products">Sản phẩm bán chạy (theo lượt bán)</string>
     <string name="admin_category_counts">Số sản phẩm theo danh mục</string>
     <string name="admin_real_revenue_note">Doanh thu từ đơn đã giao. Backend chưa cung cấp chuỗi doanh thu theo thời gian.</string>
-    <string name="admin_live_stats">Thống kê từ máy chủ</string>
     <string name="admin_local_settings_note">Tùy chọn lưu trên thiết bị; không thay đổi cấu hình cửa hàng trên máy chủ.</string>
 </resources>

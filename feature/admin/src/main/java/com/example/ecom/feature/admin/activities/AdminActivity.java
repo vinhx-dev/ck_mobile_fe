@@ -55,6 +55,9 @@ public final class AdminActivity extends AppCompatActivity {
         View header = findViewById(R.id.adminHeader);
         BottomNavigationView bottom = findViewById(R.id.adminBottomNav);
         shell = new AdminShellController(this, header, bottom, nav);
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1002);
+        }
         nav.addOnDestinationChangedListener((controller, destination, args) -> {
             boolean tab = AdminRouter.isTab(destination.getId());
             bottom.setVisibility(tab ? View.VISIBLE : View.GONE);

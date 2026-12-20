@@ -36,11 +36,18 @@ public class AdminProductDetailFragment extends AdminFragment {
             AdminUi.text(root,R.id.textProductSizes,getString(R.string.admin_sizes)+": "+android.text.TextUtils.join(", ",p.sizes));
             AdminUi.text(root,R.id.textProductColors,getString(R.string.admin_sold_count,p.soldCount));
             LinearLayout images=root.findViewById(R.id.productImages); images.removeAllViews();
-            ImageView image=new ImageView(themedContext());
-            image.setLayoutParams(new LinearLayout.LayoutParams(-1,AdminUi.dp(requireContext(),240)));
-            image.setPadding(24,24,24,24);
-            image.setScaleType(ImageView.ScaleType.FIT_CENTER); image.setContentDescription(p.name);
-            AdminImageLoader.load(image,p.image,R.drawable.admin_image_placeholder); images.addView(image);
+            // Hiện mọi ảnh của sản phẩm (ảnh đầu là ảnh đại diện)
+            java.util.List<String> all=p.images.isEmpty()?java.util.Collections.singletonList(p.image):p.images;
+            for(String url:all) {
+                ImageView image=new ImageView(themedContext());
+                image.setLayoutParams(new LinearLayout.LayoutParams(-1,AdminUi.dp(requireContext(),240)));
+                image.setPadding(24,24,24,24);
+                image.setScaleType(ImageView.ScaleType.FIT_CENTER); image.setContentDescription(p.name);
+                AdminImageLoader.load(image,url,R.drawable.admin_image_placeholder); images.addView(image);
+            }
+            // Thống kê số sao + danh sách đánh giá (dùng chung khu đánh giá của trang khách)
+            FrameLayout reviews=root.findViewById(R.id.productReviews); reviews.removeAllViews();
+            reviews.addView(com.example.ecom.core.ui.review.ReviewViews.productSection(this,p.id));
         });
     }
 }

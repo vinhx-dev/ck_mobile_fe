@@ -49,7 +49,7 @@ public class Product {
                 j.optString("description"),
                 j.optLong("price"),
                 j.optInt("quantity", j.optInt("stock")),
-                j.optString("image", j.optString("imageUrl")),
+                com.example.ecom.core.api.Json.firstImage(j, j.has("image") ? "image" : "imageUrl"),
                 j.optString("material", j.optString("chatLieu", "")),
                 j.optString("color", j.optString("mauSac", "")),
                 j.optString("style", j.optString("kieuDang", "")),

@@ -12,6 +12,8 @@ public class User {
     public final String email;
     public final String phone;
     public final String address;
+    /** URL ảnh đại diện, có thể rỗng. */
+    public String avatar = "";
 
     public User(long id, String name, String email, String phone, String address) {
         this.id = id;
@@ -22,8 +24,10 @@ public class User {
     }
 
     public static User fromJson(JSONObject j) throws JSONException {
-        return new User(j.getLong("id"), Json.string(j, "fullName"), Json.string(j, "email"),
+        User u = new User(j.getLong("id"), Json.string(j, "fullName"), Json.string(j, "email"),
                 Json.string(j, "phone"), Json.string(j, "address"));
+        u.avatar = Json.string(j, "avatar");
+        return u;
     }
 
     /** Ưu tiên hiện email, chưa có thì hiện số điện thoại. */

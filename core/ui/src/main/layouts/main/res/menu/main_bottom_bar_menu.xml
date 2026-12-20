@@ -6,6 +6,10 @@
         android:icon="@drawable/ic_home"
         android:title="@string/tab_home" />
     <item
+        android:id="@+id/tabChat"
+        android:icon="@drawable/ic_chat"
+        android:title="CSKH" />
+    <item
         android:id="@+id/tabOrders"
         android:icon="@drawable/ic_orders"
         android:title="@string/tab_orders" />

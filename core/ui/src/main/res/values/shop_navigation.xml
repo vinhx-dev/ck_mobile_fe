@@ -3,7 +3,7 @@
     <style name="Shop.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@android:color/transparent</item>
         <item name="android:width">54dp</item>
-        <item name="android:height">36dp</item>
+        <item name="android:height">24dp</item>
     </style>
     <style name="Shop.NavLabel" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textSize">11sp</item>

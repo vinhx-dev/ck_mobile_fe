@@ -19,7 +19,8 @@ public final class CatalogRepository {
         Object raw = j.opt("category");
         if (raw instanceof JSONObject) category = ((JSONObject) raw).optString("name", category);
         else if (raw instanceof String) category = (String) raw;
-        String image = j.isNull("image") ? j.optString("imageUrl", "") : j.optString("image", "");
+        List<String> images = com.example.ecom.core.api.Json.images(j, j.has("image") ? "image" : "imageUrl");
+        String image = images.isEmpty() ? "" : images.get(0);
 
         List<String> tagList = new ArrayList<>();
         JSONArray tArr = j.optJSONArray("tags");
@@ -36,7 +37,7 @@ public final class CatalogRepository {
         List<String> sizeList = sizeArr != null ? sizes(sizeArr) : (old != null ? old.sizes : new ArrayList<>());
         if (!j.has("tags") && old != null) tagList = new ArrayList<>(old.tags);
         if (category.isEmpty() && old != null) category = old.category;
-        if (image.isEmpty() && old != null) image = old.imageUrl;
+        if (image.isEmpty() && old != null) { image = old.imageUrl; images = old.images; }
         String description = j.has("description") ? j.optString("description") : (old != null ? old.description : "");
 
         ShopProduct p = new ShopProduct(
@@ -54,6 +55,9 @@ public final class CatalogRepository {
                 j.optString("sizeGuide", j.optString("huongDanChonSize", old != null ? old.sizeGuide : "")),
                 tagList
         );
+        p.images = images;
+        // Danh sách rút gọn không có aiImage: giữ giá trị đã cache từ trang chi tiết.
+        p.aiImage = j.has("aiImage") && !j.isNull("aiImage") ? j.optString("aiImage", "") : (old != null ? old.aiImage : "");
         p.soldCount = j.optInt("soldCount", old != null ? old.soldCount : 0);
         p.categoryId = j.isNull("categoryId") ? 0 : j.optLong("categoryId", 0);
         if (p.categoryId == 0 && raw instanceof JSONObject) p.categoryId = ((JSONObject) raw).optLong("id", 0);

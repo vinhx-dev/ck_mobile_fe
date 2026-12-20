@@ -21,15 +21,5 @@ public class ProductApi {
         api.get("/products/details/" + id, null, data -> Product.fromJson((JSONObject) data), cb);
     }
 
-    /** POST /orders: đặt nhanh 1 sản phẩm, trả về id đơn mới. Địa chỉ rỗng -> backend dùng địa chỉ mặc định. */
-    public void createOrder(int productId, int quantity, ApiCallback<Integer> cb) {
-        createOrder(productId, quantity, "", cb);
-    }
-
-    public void createOrder(int productId, int quantity, String size, ApiCallback<Integer> cb) {
-        api.post("/orders",
-                ApiClient.json("productId", productId, "quantity", quantity, "size", size),
-                data -> ((JSONObject) data).getInt("id"), cb);
-    }
 
 }

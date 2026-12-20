@@ -29,7 +29,37 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
         void onCancel(Order order);
     }
 
+    public interface OnPayClick {
+        void onPay(Order order);
+    }
+
+    private OnPayClick onPayClick;
+
+    public void setOnPayClick(OnPayClick l) { onPayClick = l; }
+
+    public interface OnReviewClick {
+        void onReview(Order order);
+    }
+
     private final List<Order> items = new ArrayList<>();
+    /** Đơn đã đánh giá (đơn đã giao không có trong đây thì hiện nút "Đánh giá"). */
+    private final java.util.Set<Integer> reviewed = new java.util.HashSet<>();
+    private boolean reviewsLoaded;
+    private OnReviewClick onReviewClick;
+
+    public void setOnReviewClick(OnReviewClick l) { onReviewClick = l; }
+
+    public void setReviewed(java.util.Collection<Integer> orderIds) {
+        reviewed.clear();
+        reviewed.addAll(orderIds);
+        reviewsLoaded = true;
+        notifyDataSetChanged();
+    }
+
+    public void markReviewed(int orderId) {
+        reviewed.add(orderId);
+        notifyDataSetChanged();
+    }
     private final OnItemClick onItemClick;
     private final OnCancelClick onCancelClick;
 
@@ -98,13 +128,30 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
             h.statusDot.getBackground().mutate().setTint(dotColor);
         }
 
-        // Nút Hủy đơn
+        // Hàng nút dưới thẻ: Hủy đơn (chờ xử lý / đang giao) hoặc Đánh giá (đã giao, chưa đánh giá)
+        boolean canReview = "DELIVERED".equals(o.status) && reviewsLoaded && !reviewed.contains(o.id) && onReviewClick != null;
         if (o.canCancel() && onCancelClick != null) {
+            ((TextView) h.btnCancel).setText("Hủy đơn");
             h.btnCancel.setVisibility(View.VISIBLE);
             h.btnCancel.setOnClickListener(v -> onCancelClick.onCancel(o));
+        } else if (canReview) {
+            ((TextView) h.btnCancel).setText("Đánh giá");
+            h.btnCancel.setVisibility(View.VISIBLE);
+            h.btnCancel.setOnClickListener(v -> onReviewClick.onReview(o));
         } else {
             h.btnCancel.setVisibility(View.GONE);
         }
+
+        // Đơn trực tuyến chưa thanh toán: hiện thêm nút "Thanh toán" cạnh "Hủy đơn"
+        if (o.canPayAgain() && onPayClick != null) {
+            h.btnPay.setVisibility(View.VISIBLE);
+            h.btnPay.setOnClickListener(v -> onPayClick.onPay(o));
+        } else {
+            h.btnPay.setVisibility(View.GONE);
+        }
+        // Không có nút nào thì ẩn luôn hàng nút để thẻ gọn
+        ((View) h.btnCancel.getParent()).setVisibility(
+                h.btnCancel.getVisibility() == View.VISIBLE || h.btnPay.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
 
         h.itemView.setOnClickListener(v -> onItemClick.onClick(o));
     }
@@ -116,7 +163,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
 
     static class VH extends RecyclerView.ViewHolder {
         final TextView productName, productPrice, statusName;
-        final View statusDot, btnCancel;
+        final View statusDot, btnCancel, btnPay;
         final ImageView image;
 
         VH(View v) {
@@ -127,6 +174,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
             statusName = v.findViewById(R.id.textStatusName);
             statusDot = v.findViewById(R.id.viewStatusDot);
             btnCancel = v.findViewById(R.id.btnCancelOrder);
+            btnPay = v.findViewById(R.id.btnPayOrder);
         }
     }
 }
